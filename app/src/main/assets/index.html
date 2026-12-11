@@ -36,7 +36,40 @@ html,body{height:100%;background:#121212}.wrap,.phone{height:100%}.screen{positi
 .pic img{aspect-ratio:320/130;object-fit:contain}
 .phb{position:absolute;top:-6px;right:-4px;width:44px;height:44px;border-radius:50%;border:0;background:#3a3a3a;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0008;z-index:1}
 .phb:hover{background:#4a4a4a}
+.rec{flex-direction:column;align-items:stretch!important;gap:6px}
+.hist .rec .rh{display:flex;flex-direction:row;align-items:center;gap:10px;text-align:left}.rh span{flex:1;color:#9a9a9a;font-size:13px}.rh .xb{margin:0;width:32px;height:32px}
+.ri{list-style:none;margin:0;padding:0}.ri li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-weight:500}.ri i{font-style:normal;color:#9a9a9a;white-space:nowrap;font-weight:400}
+.cost{display:flex;align-items:center;gap:8px;margin-top:8px}.cost span{color:#9a9a9a;font-size:18px}
+.rsum{text-align:right;margin-top:14px;color:#9a9a9a}.rsum b{color:#f2f2f2;font-size:18px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 10px}.sech h4{margin:0 4px!important}
+.fbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:20px;border:1px solid #3a3a3a;background:none;color:#f2f2f2;font-size:14px;cursor:pointer;white-space:nowrap;flex:none;max-width:62%}
+.fbtn span{overflow:hidden;text-overflow:ellipsis}.fbtn.on{background:#ffcc33;color:#1a1a1a;border-color:#ffcc33;font-weight:500}
+.qp{margin-bottom:12px}.qp .chip{flex:1;font-weight:500}.qp .chip.sel{background:#ffcc33;color:#1a1a1a;border-color:#ffcc33}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nw{white-space:nowrap}.stbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}
+.seg{margin-bottom:4px}.seg .chip{flex:1}.seg .chip.sel{background:#ffcc33;color:#1a1a1a;border-color:#ffcc33;font-weight:500}
+div.tile{cursor:default}.tile .mut{font-size:13px;color:#9a9a9a}
+.chart{background:#1e1e1e;border-radius:20px;padding:14px 12px 10px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfcfcf;align-items:center}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.lg em{margin-left:auto;font-style:normal;color:#9a9a9a}
+.tip2{font-size:13px;color:#9a9a9a;min-height:20px;margin:8px 2px}.tip2 b{color:#f2f2f2;font-weight:500}
+.bars{display:flex;align-items:stretch;gap:2px;height:170px;border-bottom:1px solid #333}
+.bar{flex:1;min-width:0;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;position:relative;color:#9a9a9a}
+.bar .stk{width:72%;max-width:28px;display:flex;flex-direction:column;gap:2px;border-radius:4px 4px 0 0;overflow:hidden;min-height:0}
+.bar .stk i{display:block;min-height:2px}
+.bar small{position:absolute;bottom:-20px;font-size:11px;white-space:nowrap}
+.bar.on .stk{outline:2px solid #f2f2f2;outline-offset:2px}.bar:hover .stk{filter:brightness(1.15)}
+.bars+details{margin-top:28px}
+.tbl summary{cursor:pointer;color:#9a9a9a;font-size:14px;padding:6px 2px}.tbl table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.tbl th,.tbl td{padding:6px 4px;text-align:right;border-bottom:1px solid #2c2c2c;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal}.tbl th{color:#9a9a9a;font-weight:400}
+.toplist{padding:6px 16px}.trow{padding:10px 0;border-bottom:1px solid #2c2c2c}.trow:last-child{border:0}
+.tn{display:flex;justify-content:space-between;gap:12px}.tn span{overflow-wrap:anywhere}.tb{height:8px;background:#2a2a2a;border-radius:4px;margin:6px 0 4px;overflow:hidden}.tb i{display:block;height:100%;border-radius:4px}
+.trow small{color:#9a9a9a;font-size:12px}
+.cmp .li{padding:8px 16px;min-height:42px}
+.cmp .rec{gap:2px;padding-top:9px;padding-bottom:9px}.cmp .ri li{padding:0;line-height:1.4}.cmp .rh .xb{width:30px;height:30px}
+.cmp .empty{padding:14px}
+.brow.ctr{justify-content:center}
 .btn.cal{display:inline-flex;align-items:center;gap:8px;height:44px;font-size:15px}.btn:disabled{opacity:.4;cursor:default}
+.catc{margin-top:2px}.catc .chip.sel{background:#ffcc33;color:#1a1a1a;border-color:#ffcc33;font-weight:500}
 .bkrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#121212;border-radius:16px;padding:14px 14px 14px 16px;margin-top:12px}
 .bkrow div{display:flex;flex-direction:column}.bkrow span{font-size:13px;color:#9a9a9a}.bkrow .btn{flex:none}
 .bkwarn{margin-top:14px;padding:14px 16px;border-radius:16px;background:#3a2f10;color:#ffe08a;font-size:15px}
@@ -117,17 +150,22 @@ const COLORS=[['Белый','#f1f1f1'],['Серебристый','#a9adb3'],['С
 const LET='АВЕКМНОРСТУХ',MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const TO_KM=15000;
 // Все пункты данных машины. Примеры в полях — абстрактные (Х000ХХ00 и т. п.), у марки и модели примера нет.
-const STD=[{k:'make',l:'Марка'},{k:'model',l:'Модель'},{k:'plate',l:'Госномер',p:'Х000ХХ00'},{k:'mileage',l:'Пробег, км',t:'number',p:'0'},
+const CATS=['Легковая','Грузовая','Спецтехника','Мотоцикл','Автобус','Прицеп'];
+const STD=[{k:'cat',l:'Категория'},{k:'make',l:'Марка'},{k:'model',l:'Модель'},{k:'plate',l:'Госномер',p:'Х000ХХ00'},{k:'mileage',l:'Пробег, км',t:'number',p:'0'},
   {k:'osago',l:'ОСАГО действует до',t:'date'},{k:'inspect',l:'Техосмотр действует до',t:'date'},
   {k:'year',l:'Год выпуска',t:'number',p:'0000'},{k:'color',l:'Цвет'},{k:'fuel',l:'Топливо'},{k:'vin',l:'VIN',p:'XXXXXXXXXXXXXXXXX'},{k:'sts',l:'СТС',p:'00 00 000000'}];
-const FRONT=['make','model','plate','mileage','osago','inspect'];
-const LISTK=['make','model','year','color','fuel','vin','sts']; // что показывается в блоке «Автомобиль»
+const LISTK=['cat','make','model','year','color','fuel','vin','sts']; // что показывается в блоке «Автомобиль»
 const on=(c,k)=>!(c.hidden||[]).includes(k);
 // Порядок пунктов: обычные — по ключу, свои — 'x:'+id. Новые и возвращённые идут в конец.
 function tokens(o){const hid=o.hidden||[],ex=o.extra||[];
   const valid=[...STD.filter(f=>!hid.includes(f.k)).map(f=>f.k),...ex.map(x=>'x:'+x.id)];
-  const out=(o.order||[]).filter(t=>valid.includes(t)),miss=valid.filter(t=>!out.includes(t));
-  return [...miss.filter(t=>FRONT.includes(t)),...out,...miss.filter(t=>!FRONT.includes(t))]}
+  const out=(o.order||[]).filter(t=>valid.includes(t));
+  for(const t of valid){if(out.includes(t))continue;
+    if(t.startsWith('x:')){out.push(t);continue}
+    const si=STD.findIndex(f=>f.k===t);let pos=0;
+    for(let j=si-1;j>=0;j--){const q=out.indexOf(STD[j].k);if(q>=0){pos=q+1;break}}
+    out.splice(pos,0,t)}
+  return out}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -143,12 +181,19 @@ const nameOf=c=>{const sm=on(c,'make'),so=on(c,'model'),t=[sm&&c.make,so&&c.mode
 const numOrEmpty=s=>s===''||isNaN(+s)?'':+s;
 function seed(){return [
   {id:'c1',make:'Kia',model:'Rio',plate:'У512ТХ799',year:2021,color:1-1,vin:'Z94C251BBMR123456',sts:'99 52 123456',mileage:48200,osago:shift(41),inspect:'',fuel:'АИ-95',
-   service:[{d:shift(-120),km:45100,what:'ТО-3: масло, фильтры',cost:12400},{d:shift(-300),km:30200,what:'ТО-2: масло, свечи',cost:9800},{d:shift(-420),km:21000,what:'Зимняя резина',cost:28000}]},
+   service:[{d:shift(-120),km:45100,what:'ТО-3: масло, фильтры',cost:12400},{d:shift(-300),km:30200,what:'ТО-2: масло, свечи',cost:9800},{d:shift(-420),km:21000,what:'Зимняя резина',cost:28000}],
+   buys:[{d:shift(-3),km:'',items:[{what:'Бензин АИ-95',cost:2600}]},{d:shift(-17),km:'',items:[{what:'Бензин АИ-95',cost:2450},{what:'Омывайка',cost:390}]},
+     {d:shift(-38),km:'',items:[{what:'Бензин АИ-95',cost:2500}]},{d:shift(-60),km:'',items:[{what:'Коврики',cost:1800},{what:'Бензин АИ-95',cost:2400}]},
+     {d:shift(-95),km:'',items:[{what:'Видеорегистратор',cost:5900}]},{d:shift(-130),km:'',items:[{what:'Бензин АИ-95',cost:2300}]}]},
   {id:'c2',make:'Skoda',model:'Octavia',plate:'А123ВС77',year:2018,color:2,vin:'TMBAG7NE1J0123456',sts:'77 41 654321',mileage:112600,osago:shift(12),inspect:shift(160),fuel:'АИ-95',
    service:[{d:shift(-200),km:99000,what:'ТО: масло, колодки',cost:15600}]},
   {id:'c3',make:'Toyota',model:'Camry',plate:'М404ОР750',year:2020,color:3,vin:'XW7BF4FK10S123456',sts:'50 33 112233',mileage:67300,osago:shift(-3),inspect:'',fuel:'АИ-92',service:[]}
 ]}
+// Год, введённый двумя цифрами («16.12.26»), поле даты сохраняет как 0026 — считаем его 2026
+const nd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return s||'';const y=+m[1];return y<100?String(2000+y)+'-'+m[2]+'-'+m[3]:s};
+function fixDates(c){c.osago=nd(c.osago);c.inspect=nd(c.inspect);for(const k of ['service','buys'])(c[k]||[]).forEach(r=>{r.d=nd(r.d)})}
 let S;try{S=JSON.parse(localStorage.getItem('cars-proto'))}catch(e){}
+if(Array.isArray(S))S.forEach(fixDates);
 if(!Array.isArray(S))S=[];
 const save=()=>{try{localStorage.setItem('cars-proto',JSON.stringify(S));return true}catch(e){return false}};
 let view='home',cur=0,openId=null,last=null,snackT,detEdit=false;
@@ -189,37 +234,176 @@ function info(){if(!$('dots'))return;const c=S[cur];
   $('dots').innerHTML=S.map((_,i)=>`<i class="${i===cur?'on':''}"></i>`).join('')+`<i class="${cur===S.length?'on':''}"></i>`;
   $('info').innerHTML=c?`<div class="sec"><h4>${esc(nameOf(c)||'Машина')} — главное</h4>${tiles(c)}<div class="brow"><button class="btn" data-open="${esc(c.id)}">Вся информация</button></div></div>`
      :'<div class="empty">Добавьте машину, чтобы видеть сроки документов и обслуживания.</div>'}
+// ---------- История обслуживания и Покупки: записи из нескольких позиций ----------
+const REC={service:{h:'История обслуживания',fh:'Обслуживание за',fl:'Выбрать дату или период обслуживания',ed:'В этот день обслуживания не было',ep:'За этот период обслуживания не было',empty:'Записей пока нет',sheet:'Запись обслуживания',item:'Что сделано',done:'Запись добавлена'},
+           stats:{fh:'Статистика за',fl:'Выбрать дату или период статистики'},
+           buys:{h:'Покупки',fh:'Покупки за',fl:'Выбрать дату или период покупок',ed:'В этот день покупок нет',ep:'За этот период покупок нет',empty:'Покупок пока нет',sheet:'Покупка',item:'Что куплено',done:'Покупка добавлена'}};
+// старые записи были одной позицией {what,cost}; новые — {items:[{what,cost}]}
+const recItems=s=>Array.isArray(s.items)?s.items:[{what:s.what,cost:s.cost}];
+const recSum=s=>recItems(s).reduce((a,i)=>a+(has(i.cost)?Number(i.cost):0),0);
+const recHasCost=s=>recItems(s).some(i=>has(i.cost));
+// Какие покупки показывать: за всё время, за один день или за период
+const FILT={service:{m:'all',d:'',from:'',to:''},buys:{m:'all',d:'',from:'',to:''},
+  stats:(()=>{const y=new Date().getFullYear();return {m:'range',q:'year',d:'',from:y+'-01-01',to:y+'-12-31'}})()};
+const inF=(BF,s)=>BF.m==='all'?true:!s.d?false:BF.m==='day'?s.d===BF.d:(!BF.from||s.d>=BF.from)&&(!BF.to||s.d<=BF.to);
+function bfLabel(BF){if(BF.m==='day')return fmtD(BF.d);if(BF.m==='range'){
+    const a=BF.from?parse(BF.from):null,b=BF.to?parse(BF.to):null;
+    const short=d=>d.getDate()+' '+MON[d.getMonth()];
+    if(a&&b)return (a.getFullYear()===b.getFullYear()?short(a):fmtD(BF.from))+' – '+fmtD(BF.to);
+    return a?'с '+fmtD(BF.from):'по '+fmtD(BF.to)}
+  return 'За всё время'}
+function recList(c,kind){const all=c[kind]||[],K=REC[kind],BF=FILT[kind];
+  const rows=all.map((s,i)=>[s,i]).filter(([s])=>inF(BF,s)).sort((a,b)=>(b[0].d||'').localeCompare(a[0].d||''));
+  const total=rows.reduce((a,[s])=>a+recSum(s),0);
+  const head=`<div class="sech"><h4>${K.h} · <span class="nw">${rub(total)}</span></h4><button type="button" class="fbtn${BF.m==='all'?'':' on'}" data-act="bf" data-kind="${kind}" aria-label="${K.fl}">${CAL}<span>${esc(bfLabel(BF))}</span></button></div>`;
+  const empty=BF.m!=='all'&&all.length?(BF.m==='day'?K.ed:K.ep):K.empty;
+  return `${head}<div class="list hist cmp">${rows.length?rows.map(([s,i])=>{const it=recItems(s),many=it.length>1;
+    return `<div class="li rec"><div class="rh"><span>${fmtD(s.d)}${has(s.km)?' · '+km(s.km):''}</span>
+      <b class="num"${recHasCost(s)?'':' style="color:#9a9a9a;font-weight:400"'}>${recHasCost(s)?rub(recSum(s)):ND}</b>
+      ${detEdit?`<button type="button" class="xb" data-act="rdel" data-kind="${kind}" data-i="${i}" aria-label="Удалить запись" title="Удалить запись"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 11h14v2H5z" fill="currentColor"/></svg></button>`:''}</div>
+      <ul class="ri">${it.map(x=>`<li><span>${esc(x.what||ND)}</span>${many?`<i>${has(x.cost)?rub(x.cost):''}</i>`:''}</li>`).join('')}</ul></div>`}).join('')
+    :`<div class="empty">${empty}</div>`}</div>`}
+// Окно выбора даты или периода
+let BFS=null;
+function bfSheet(kind){const t=shift(0),BF=FILT[kind];BFS={...BF,kind,d:BF.d||t,from:BF.from||t.slice(0,8)+'01',to:BF.to||t};onSave=null;D=null;RS=null;drawBF();$('scrim').classList.add('open')}
+function bfCollect(){if(!BFS)return;if($('bf_d'))BFS.d=$('bf_d').value;if($('bf_from')){BFS.from=$('bf_from').value;BFS.to=$('bf_to').value}}
+function drawBF(){const m=BFS.m,mode=(k,l)=>`<button type="button" class="chip${m===k?' sel':''}" role="radio" aria-checked="${m===k}" data-bfm="${k}">${l}</button>`;
+  $('form').innerHTML=`<div class="h"></div><h3>${REC[BFS.kind].fh}</h3>
+   <div class="chips qp">${mode('day','День')}${[['week','Неделя'],['month','Месяц'],['year','Год']].map(([k,l])=>`<button type="button" class="chip${BFS.q===k?' sel':''}" data-bfp="${k}">${l}</button>`).join('')}</div>
+   <div class="chips catc" role="radiogroup" aria-label="Что показывать">${mode('all','Всё время')}${mode('range','Период')}</div>
+   ${m==='day'?`<label for="bf_d">Дата</label><input class="fld" id="bf_d" type="date" value="${esc(BFS.d)}">`:''}
+   ${m==='range'?`<div class="two"><div><label for="bf_from">С</label><input class="fld" id="bf_from" type="date" value="${esc(BFS.from)}"></div><div><label for="bf_to">По</label><input class="fld" id="bf_to" type="date" value="${esc(BFS.to)}"></div></div>`:''}
+   ${m==='all'?'<p class="tip" style="font-size:15px">Показываются все покупки.</p>':''}
+   <div class="acts"><button type="button" class="btn g" id="cancel">Отмена</button><button class="btn">Показать</button></div>`;
+  onSave=()=>{bfCollect();const n={m:BFS.m,q:BFS.q||'',d:nd(BFS.d),from:nd(BFS.from),to:nd(BFS.to)};
+    if(n.m==='day'&&!n.d)n.m='all';
+    if(n.m==='range'){if(!n.from&&!n.to)n.m='all';else if(n.from&&n.to&&n.from>n.to)[n.from,n.to]=[n.to,n.from]}
+    FILT[BFS.kind]=n;BFS=null}}
+$('form').addEventListener('change',e=>{const i=e.target;if(i.type==='date'&&i.value&&nd(i.value)!==i.value)i.value=nd(i.value)});
+$('form').addEventListener('input',e=>{if(BFS&&/^bf_/.test(e.target.id)&&BFS.q){BFS.q='';document.querySelectorAll('.qp .chip').forEach(c=>c.classList.remove('sel'))}});
+$('form').addEventListener('click',e=>{if(!BFS)return;const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.bfm){bfCollect();BFS.m=t.dataset.bfm;BFS.q='';drawBF()}
+  else if(t.dataset.bfp){const n=parse(shift(0)),k=t.dataset.bfp;let a,b;
+    if(k==='week'){a=new Date(n);a.setDate(n.getDate()-((n.getDay()+6)%7));b=new Date(a);b.setDate(a.getDate()+6)}
+    else if(k==='month'){a=new Date(n.getFullYear(),n.getMonth(),1,12);b=new Date(n.getFullYear(),n.getMonth()+1,0,12)}
+    else{a=new Date(n.getFullYear(),0,1,12);b=new Date(n.getFullYear(),11,31,12)}
+    BFS.m='range';BFS.q=k;BFS.from=key(a);BFS.to=key(b);drawBF()}});
+// Окно новой записи: дата, пробег и сколько угодно позиций
+let RS=null;
+function recSheet(c,kind){BFS=null;RS={c,kind,d:shift(0),km:kind==='service'?c.mileage:'',items:[{what:'',cost:''}]};onSave=null;D=null;drawRec();$('scrim').classList.add('open');
+  setTimeout(()=>{const i=$('f_r0');if(i)i.focus()},60)}
+function recCollect(){if(!RS)return;RS.d=nd($('f_rd').value);RS.km=$('f_rkm').value;RS.items.forEach((x,i)=>{x.what=$('f_r'+i).value;x.cost=$('f_rc'+i).value})}
+function drawRec(){const K=REC[RS.kind],n=RS.items.length;
+  const sum=RS.items.reduce((a,x)=>a+(has(numOrEmpty(String(x.cost).trim()))?+x.cost:0),0);
+  $('form').innerHTML=`<div class="h"></div><h3>${K.sheet}</h3>
+   <label for="f_rd">Дата</label><input class="fld" id="f_rd" type="date" value="${esc(RS.d)}">
+   <label for="f_rkm">Пробег, км</label><input class="fld" id="f_rkm" type="number" inputmode="numeric" placeholder="0" value="${esc(RS.km)}">
+   ${RS.items.map((x,i)=>`<div class="xrow"><div class="lrow"><label for="f_r${i}">${n>1?'Позиция '+(i+1):K.item}</label>${n>1?`<button type="button" class="xb" data-rrm="${i}" aria-label="Убрать позицию ${i+1}" title="Убрать позицию"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 11h14v2H5z" fill="currentColor"/></svg></button>`:''}</div>
+     <input class="fld" id="f_r${i}" value="${esc(x.what)}" placeholder="Название">
+     <div class="cost"><input class="fld" id="f_rc${i}" type="number" inputmode="decimal" value="${esc(x.cost)}" placeholder="0" aria-label="Стоимость позиции ${i+1}, рублей"><span>₽</span></div></div>`).join('')}
+   <button type="button" class="btn g add" id="recAdd">+ Ещё позиция</button>
+   <div class="rsum">Итого: <b id="rsum">${rub(sum)}</b></div>
+   <div class="acts"><button type="button" class="btn g" id="cancel">Отмена</button><button class="btn">Сохранить</button></div>`;
+  onSave=()=>{recCollect();const {c,kind}=RS,k=numOrEmpty(String(RS.km).trim());
+    let items=RS.items.map(x=>({what:x.what.trim(),cost:numOrEmpty(String(x.cost).trim())})).filter(x=>x.what||has(x.cost));
+    if(!items.length)items=[{what:'',cost:''}];
+    (c[kind]=c[kind]||[]).push({d:RS.d,km:k,items});
+    if(kind==='service'&&has(k)&&(!has(c.mileage)||k>c.mileage))c.mileage=k;
+    RS=null;save();snack(REC[kind].done)}}
+$('form').addEventListener('click',e=>{if(!RS)return;const t=e.target.closest('button');if(!t)return;
+  if(t.id==='recAdd'){recCollect();RS.items.push({what:'',cost:''});drawRec();$('f_r'+(RS.items.length-1)).focus()}
+  else if(t.dataset.rrm){recCollect();RS.items.splice(+t.dataset.rrm,1);drawRec()}});
+$('form').addEventListener('input',e=>{if(RS&&e.target.id.startsWith('f_rc')){recCollect();
+  $('rsum').textContent=rub(RS.items.reduce((a,x)=>a+(has(numOrEmpty(String(x.cost).trim()))?+x.cost:0),0))}});
+// ---------- Статистика расходов ----------
+const CHART='<svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 20V10h3v10zm5.5 0V4h3v16zM16 20v-7h3v7z" fill="currentColor"/></svg>';
+const COL={service:'#c98f00',buys:'#3b82c4'}; // цвета проверены на тёмном фоне и для дальтоников
+const MONS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const MONF=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function stats(c){const F=FILT.stats,cars=[c];
+  const recs=[];for(const x of cars)for(const k of ['service','buys'])for(const r of (x[k]||[]))if(inF(F,r))recs.push({k,r,car:x});
+  const sum=k=>recs.filter(o=>!k||o.k===k).reduce((a,o)=>a+recSum(o.r),0);
+  const tot=sum(),sv=sum('service'),bu=sum('buys');
+  // границы периода
+  const dated=recs.filter(o=>o.r.d).map(o=>o.r.d).sort();const t=shift(0);
+  let from=F.m==='day'?F.d:F.m==='range'?(F.from||dated[0]||t):(dated[0]||t), to=F.m==='day'?F.d:F.m==='range'?(F.to||t):(dated.length&&dated[dated.length-1]>t?dated[dated.length-1]:t);
+  const a=parse(from),b=parse(to),days=Math.round((b-a)/864e5)+1,months=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()+1;
+  // столбики: по дням (до 31 дня), по месяцам (до 24), иначе по годам
+  const unit=days<=31?'d':months<=24?'m':'y',bk=[],idx={};
+  const keyOf=d=>unit==='d'?d:unit==='m'?d.slice(0,7):d.slice(0,4);
+  for(let x=new Date(a);x<=b;){const k=keyOf(key(x));if(!(k in idx)){idx[k]=bk.length;bk.push({k,service:0,buys:0})}
+    if(unit==='d')x.setDate(x.getDate()+1);else if(unit==='m')x=new Date(x.getFullYear(),x.getMonth()+1,1,12);else x=new Date(x.getFullYear()+1,0,1,12)}
+  for(const o of recs)if(o.r.d&&keyOf(o.r.d) in idx)bk[idx[keyOf(o.r.d)]][o.k]+=recSum(o.r);
+  const max=Math.max(1,...bk.map(x=>x.service+x.buys));
+  const lab=k=>unit==='d'?String(+k.slice(8)):unit==='m'?MONS[+k.slice(5,7)-1]:k;
+  const full=k=>unit==='d'?fmtD(k):unit==='m'?MONF[+k.slice(5,7)-1]+' '+k.slice(0,4):k+' год';
+  const every=bk.length>16?Math.ceil(bk.length/8):bk.length>12?2:1;
+  // на что больше всего тратите
+  const g={};for(const o of recs)for(const it of recItems(o.r)){if(!has(it.cost))continue;const n=(it.what||'Без названия').trim(),id=o.k+'|'+n.toLowerCase();
+    (g[id]=g[id]||{n,k:o.k,s:0,c:0}).s+=Number(it.cost);g[id].c++}
+  const top=Object.values(g).sort((x,y)=>y.s-x.s).slice(0,7),tmax=top.length?top[0].s:1;
+  const avg=months>0&&F.m!=='day'?Math.round(tot/months):null;
+
+  return `<div class="sec">
+   <div class="sech" style="margin-top:6px"><h4>Расходы · <span class="nw">${rub(tot)}</span></h4><button type="button" class="fbtn${F.m==='all'?'':' on'}" data-act="bf" data-kind="stats" aria-label="${REC.stats.fl}">${CAL}<span>${esc(bfLabel(F))}</span></button></div>
+   ${!recs.length?'<div class="list"><div class="empty">За этот период расходов нет</div></div>':`
+   <div class="tiles">
+     <div class="tile"><small>Обслуживание</small><b>${rub(sv)}</b><span class="st" style="color:${COL.service}">${tot?Math.round(sv/tot*100):0}% расходов</span></div>
+     <div class="tile"><small>Покупки</small><b>${rub(bu)}</b><span class="st" style="color:${COL.buys}">${tot?Math.round(bu/tot*100):0}% расходов</span></div>
+     <div class="tile"><small>В среднем за месяц</small><b>${avg==null?'—':rub(avg)}</b><span class="mut">${F.m==='day'?'выбран один день':'месяцев: '+months}</span></div>
+     <div class="tile"><small>Записей</small><b>${recs.length}</b><span class="mut">обсл. ${recs.filter(o=>o.k==='service').length} · покуп. ${recs.filter(o=>o.k==='buys').length}</span></div>
+   </div>
+   ${bk.length>1?`<h4>${unit==='d'?'По дням':unit==='m'?'По месяцам':'По годам'}</h4>
+   <div class="chart"><div class="lg"><span><i style="background:${COL.service}"></i>Обслуживание</span><span><i style="background:${COL.buys}"></i>Покупки</span><em>макс. ${rub(max)}</em></div>
+     <div class="tip2" id="ctip" aria-live="polite">Нажмите на столбик, чтобы увидеть суммы</div>
+     <div class="bars">${bk.map((x,i)=>{const s=x.service+x.buys;
+       return `<button type="button" class="bar" data-i="${i}" data-s1="${rub(x.service)}" data-s2="${rub(x.buys)}" aria-label="${esc(full(x.k))}: ${rub(s)}"><span class="stk" style="height:${s/max*100}%">${x.buys?`<i style="flex:${x.buys};background:${COL.buys}"></i>`:''}${x.service?`<i style="flex:${x.service};background:${COL.service}"></i>`:''}</span><small>${i%every===0?lab(x.k):''}</small></button>`}).join('')}</div>
+     <details class="tbl"><summary>Таблица</summary><table><thead><tr><th>${unit==='d'?'День':unit==='m'?'Месяц':'Год'}</th><th>Обсл.</th><th>Покупки</th><th>Всего</th></tr></thead><tbody>
+       ${bk.filter(x=>x.service+x.buys).map(x=>`<tr><td>${esc(full(x.k))}</td><td>${rub(x.service)}</td><td>${rub(x.buys)}</td><td>${rub(x.service+x.buys)}</td></tr>`).join('')}</tbody></table></details>
+   </div>`:''}
+   <h4>На что больше всего тратите</h4>
+   <div class="list toplist">${top.length?top.map(x=>`<div class="trow"><div class="tn"><span>${esc(x.n)}</span><b class="num">${rub(x.s)}</b></div>
+     <div class="tb"><i style="width:${Math.max(2,x.s/tmax*100)}%;background:${COL[x.k]}"></i></div><small>${x.k==='service'?'Обслуживание':'Покупки'}${x.c>1?' · '+x.c+' раз':''}</small></div>`).join('')
+     :'<div class="empty">У записей не указана стоимость</div>'}</div>`}
+  </div>`;
+}
+$('view').addEventListener('click',e=>{const t=e.target.closest('.bar');if(!t||view!=='stats')return;
+  document.querySelectorAll('.bar.on').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  const c=S.find(x=>x.id===openId);statTip(c,+t.dataset.i)});
+function statTip(c,i){const el=$('ctip');if(!el)return;const b=[...document.querySelectorAll('.bar')][i];
+  const lab=b.getAttribute('aria-label').split(':')[0];el.innerHTML=`<b>${esc(lab)}</b> · обслуживание ${esc(b.dataset.s1||'')} · покупки ${esc(b.dataset.s2||'')}`}
 function detail(c){
-  const total=c.service.reduce((a,s)=>a+(has(s.cost)?Number(s.cost):0),0);
-  const hist=[...c.service].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
   const tl=tiles(c),rows=tokens(c).filter(t=>t.startsWith('x:')||LISTK.includes(t)).map(t=>{
      if(t.startsWith('x:')){const x=c.extra.find(e=>e.id===t.slice(2));return `<div class="li"><span>${esc(x.l||'Без названия')}</span><b>${esc(x.v||ND)}</b></div>`}
      const f=STD.find(s=>s.k===t);return `<div class="li"><span>${f.l}</span><b${f.k==='sts'?' class="num"':''}>${esc(f.k==='color'?COLORS[c.color][0]:has(c[f.k])?c[f.k]:ND)}</b></div>`}).join('');
   // Кнопки картинки видны только в режиме редактирования (карандаш вверху справа)
   const picBtns=detEdit?`<div class="hbtns">${c.img?`<button type="button" class="phb g" data-act="noimg" aria-label="Вернуть рисунок" title="Вернуть рисунок"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg></button>`:''}<button type="button" class="phb" data-photo="${esc(c.id)}" aria-label="Заменить картинку (PNG)" title="Заменить картинку (PNG)">${PH}</button></div>`:'';
-  const cal=[['osago','ОСАГО'],['inspect','Техосмотр']].filter(([k])=>on(c,k)&&c[k]).map(([k,l])=>`<button class="btn g cal" data-act="cal" data-f="${k}">${CAL}${l} в календарь</button>`).join('');
+  const cal=calDates(c).length?`<button class="btn g cal" data-act="cal">${CAL}Синхронизация с календарём</button>`:'';
   return `<div class="hero">${picBtns}${carSvg(c)}${on(c,'plate')?plateHtml(c.plate):''}</div>
+  <div class="sec"><button class="btn g stbtn" data-act="stats">${CHART}Статистика расходов</button></div>
   <div class="sec">${tl?'<h4>Сроки</h4>'+tl:''}${cal?`<div class="brow">${cal}</div>`:''}
-  ${rows?`<h4>Автомобиль</h4><div class="list">${rows}</div>`:''}
-  <div class="brow"><button class="btn g" data-act="edit">Изменить данные</button></div>
-  <h4>История обслуживания · ${rub(total)}</h4>
-  <div class="list hist">${hist.length?hist.map(s=>`<div class="li"><div><b style="text-align:left">${esc(s.what||ND)}</b><span>Дата: ${fmtD(s.d)} · Пробег: ${km(s.km)}</span></div><b class="num" style="${has(s.cost)?'':'color:#9a9a9a;font-weight:400;white-space:normal;flex:none'}">${rub(s.cost)}</b></div>`).join(''):'<div class="empty">Записей пока нет</div>'}</div>
-  <div class="brow"><button class="btn" data-act="svc">Добавить запись</button><button class="btn r" data-act="del">Удалить машину</button></div></div>`}
+  ${rows?`<h4>Автомобиль</h4><div class="list cmp">${rows}</div>`:''}
+  ${detEdit?'<div class="brow"><button class="btn g" data-act="edit">Изменить данные</button></div>':''}
+  ${recList(c,'service')}
+  <div class="brow ctr"><button class="btn" data-act="svc">Добавить запись</button></div>
+  ${recList(c,'buys')}
+  <div class="brow ctr"><button class="btn" data-act="buy">Добавить покупку</button></div>
+  ${detEdit?'<div class="brow ctr"><button class="btn r" data-act="del">Удалить машину</button></div>':''}</div>`}
 function render(){
-  const c=S.find(x=>x.id===openId);if(view==='car'&&!c)view='home';
+  const c=S.find(x=>x.id===openId);if((view==='car'||view==='stats')&&!c)view='home';
   if(view!=='car')detEdit=false;
-  $('ttl').textContent=view==='car'?nameOf(c):'Мои машины';
-  $('back').hidden=view!=='car';$('bkTop').hidden=view==='car';$('editTop').hidden=view!=='car';
+  $('ttl').textContent=view==='car'?nameOf(c):view==='stats'?'Статистика':'Мои машины';
+  $('back').hidden=view==='home';$('bkTop').hidden=view!=='home';$('editTop').hidden=view!=='car';
   $('editTop').innerHTML=detEdit?OK:PEN;$('editTop').classList.toggle('on',detEdit);$('editTop').setAttribute('aria-pressed',detEdit);
-  $('editTop').setAttribute('aria-label',detEdit?'Готово':'Редактировать');$('editTop').title=detEdit?'Готово':'Редактировать';$('addTop').hidden=view==='car';
-  $('view').innerHTML=view==='car'?detail(c):home();
+  $('editTop').setAttribute('aria-label',detEdit?'Готово':'Редактировать');$('editTop').title=detEdit?'Готово':'Редактировать';$('addTop').hidden=view!=='home';
+  $('view').innerHTML=view==='car'?detail(c):view==='stats'?stats(c):home();
   if(view==='home'&&$('rail')){const r=$('rail');r.scrollLeft=cur*(r.clientWidth-40+12);
     info();r.addEventListener('scroll',()=>{const i=Math.round(r.scrollLeft/(r.clientWidth-40+12));if(i!==cur){cur=i;info()}},{passive:true})}
 }
 function snack(t,undo){last=undo||null;$('snackT').textContent=t;$('undo').style.display=undo?'':'none';$('snack').classList.add('open');clearTimeout(snackT);snackT=setTimeout(()=>$('snack').classList.remove('open'),4000)}
 // Универсальная шторка с полями
 let onSave=null,pickColor=0;
-function sheet(title,fields,cb){onSave=cb;D=null;
+function sheet(title,fields,cb){onSave=cb;D=null;RS=null;BFS=null;
   $('form').innerHTML=`<div class="h"></div><h3>${esc(title)}</h3>`+fields.map(f=>f.type==='color'
     ?`<label>Цвет кузова</label><div class="cols" id="cols">${COLORS.map((c,i)=>`<button type="button" data-c="${i}" aria-label="${c[0]}" class="${i===f.v?'sel':''}" style="background:${c[1]}"></button>`).join('')}</div>`
     :`<label for="f_${f.k}">${esc(f.l)}</label><input class="fld" id="f_${f.k}" name="${f.k}" type="${f.t||'text'}" value="${esc(f.v)}" placeholder="${esc(f.p||'')}" ${f.t==='number'?'inputmode="numeric"':''}><div class="hint" id="h_${f.k}"></div>`).join('')
@@ -252,25 +436,27 @@ function drawCarForm(){const ed=D.edit;pickColor=D.color;
        <input class="fld" id="f_xl_${x.id}" name="xl_${x.id}" value="${esc(x.l)}" placeholder="Название"><input class="fld" name="x_${x.id}" value="${esc(x.v)}" placeholder="Значение" aria-label="Значение" style="margin-top:8px"></div>`
        :fld('x_'+x.id,x.l||'Без названия',x.v,'','')}
      const f=STD.find(s=>s.k===t),del=ed?mv+delBtn(`data-hide="${f.k}"`,f.l):'';
+     if(f.k==='cat')return `<div class="lrow"><label>${f.l}</label>${del}</div><div class="chips catc" role="radiogroup" aria-label="Категория">${CATS.map(x=>`<button type="button" class="chip${D.cat===x?' sel':''}" role="radio" aria-checked="${D.cat===x}" data-cat="${x}">${x}</button>`).join('')}</div>`;
      return f.k==='color'?`<div class="lrow"><label>${f.l}</label>${del}</div><div class="cols" id="cols">${COLORS.map((c,i)=>`<button type="button" data-c="${i}" aria-label="${c[0]}" class="${i===D.color?'sel':''}" style="background:${c[1]}"></button>`).join('')}</div>`
      :fld(f.k,f.l,D[f.k],f.t,f.p,del)}).join('')})()
    +(ed?`<button type="button" class="btn g add" id="xadd">+ Добавить пункт</button>
      ${D.hidden.length?`<div class="lbl2">Удалённые пункты — нажмите, чтобы вернуть</div><div class="chips">${STD.filter(f=>D.hidden.includes(f.k)).map(f=>`<button type="button" class="chip" data-unhide="${f.k}">+ ${f.l}</button>`).join('')}</div>`:''}`:'')
    +(tokens(D).length||ed?'':'<p class="tip">Все пункты удалены. Нажмите «Редактировать», чтобы вернуть их или добавить свои.</p>')
    +`<div class="acts"><button type="button" class="btn g" id="cancel">Отмена</button><button class="btn">Сохранить</button></div>`}
-function carForm(c){const nw=!c;c=c||{osago:'',inspect:'',make:'',model:'',plate:'',year:'',color:0,vin:'',sts:'',mileage:'',fuel:''};
-  D={nw,edit:false,osago:c.osago||'',inspect:c.inspect||'',make:c.make,model:c.model,plate:c.plate?plateTxt(c.plate):'',mileage:c.mileage,year:c.year,color:c.color,fuel:c.fuel,vin:c.vin,sts:c.sts,
+function carForm(c){const nw=!c;c=c||{cat:'',osago:'',inspect:'',make:'',model:'',plate:'',year:'',color:0,vin:'',sts:'',mileage:'',fuel:''};
+  RS=null;BFS=null;D={nw,edit:false,cat:c.cat||'',osago:c.osago||'',inspect:c.inspect||'',make:c.make,model:c.model,plate:c.plate?plateTxt(c.plate):'',mileage:c.mileage,year:c.year,color:c.color,fuel:c.fuel,vin:c.vin,sts:c.sts,
      hidden:[...(c.hidden||[])],order:[...(c.order||[])],extra:(c.extra||[]).map(x=>({...x}))};
   drawCarForm();$('scrim').classList.add('open');setTimeout(()=>{const i=$('form').querySelector('input');if(i)i.focus()},60);
   onSave=()=>{collect();
    // Все поля необязательные: пустое поле потом показывается как «Данных нет»
    const np=normPlate(D.plate.trim()),p=plateOk(np)?np:D.plate.trim().toUpperCase();
-   const d={osago:D.osago,inspect:D.inspect,make:D.make.trim(),model:D.model.trim(),plate:p,year:numOrEmpty(String(D.year).trim()),color:D.color,mileage:numOrEmpty(String(D.mileage).trim()),
+   const d={cat:D.cat,osago:nd(D.osago),inspect:nd(D.inspect),make:D.make.trim(),model:D.model.trim(),plate:p,year:numOrEmpty(String(D.year).trim()),color:D.color,mileage:numOrEmpty(String(D.mileage).trim()),
      fuel:String(D.fuel||'').trim(),vin:String(D.vin||'').trim().toUpperCase(),sts:String(D.sts||'').trim(),hidden:D.hidden,order:tokens(D),
      extra:D.extra.map(x=>({id:x.id,l:x.l.trim(),v:x.v.trim()})).filter(x=>x.l||x.v)};
-   if(nw){S.push({id:'c'+Date.now(),osago:'',inspect:'',service:[],...d});cur=S.length-1;view='home'}else Object.assign(c,d);
+   if(nw){S.push({id:'c'+Date.now(),osago:'',inspect:'',service:[],buys:[],...d});cur=S.length-1;view='home'}else Object.assign(c,d);
    save();snack(nw?'Машина добавлена':'Данные сохранены')}}
 $('form').addEventListener('click',e=>{if(!D||!$('editMode'))return;const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.cat){D.cat=D.cat===t.dataset.cat?'':t.dataset.cat;$('form').querySelectorAll('[data-cat]').forEach(b=>{const s=b.dataset.cat===D.cat;b.classList.toggle('sel',s);b.setAttribute('aria-checked',s)});return}
   const act=t.id==='editMode'?()=>{D.edit=!D.edit}:t.id==='xadd'?()=>{D.extra.push({id:'x'+Date.now().toString(36),l:'',v:''})}
    :t.dataset.hide?()=>{D.order=tokens(D);D.hidden.push(t.dataset.hide)}
    :t.dataset.unhide?()=>{const tk=tokens(D);D.hidden=D.hidden.filter(k=>k!==t.dataset.unhide);D.order=[...tk,t.dataset.unhide]}
@@ -288,11 +474,13 @@ $('view').addEventListener('click',e=>{
   ({km:()=>sheet('Пробег',[{k:'m',l:'Текущий пробег, км',v:c.mileage,t:'number',p:'0'}],v=>{const m=numOrEmpty(v.m);
       if(has(m)&&has(c.mileage)&&m<c.mileage)return{m:'Пробег не может быть меньше прежнего ('+km(c.mileage)+')'};c.mileage=m;save();snack('Пробег обновлён')}),
     docs:()=>{carForm(c);setTimeout(()=>{const i=$('f_'+(a.dataset.f||'osago'));if(i)i.focus()},80)},
-    svc:()=>sheet('Запись об обслуживании',[{k:'what',l:'Что сделано',v:''},{k:'d',l:'Дата',v:shift(0),t:'date'},{k:'km',l:'Пробег, км',v:c.mileage,t:'number',p:'0'},{k:'cost',l:'Стоимость, ₽',v:'',t:'number',p:'0'}],
-      v=>{const k=numOrEmpty(v.km);c.service.push({d:v.d,km:k,what:v.what,cost:numOrEmpty(v.cost)});
-        if(has(k)&&(!has(c.mileage)||k>c.mileage))c.mileage=k;save();snack('Запись добавлена')}),
+    svc:()=>recSheet(c,'service'),
+    buy:()=>recSheet(c,'buys'),
+    bf:()=>bfSheet(a.dataset.kind),
+    stats:()=>{view='stats';render();$('view').scrollTop=0},
+    rdel:()=>{const b=JSON.stringify(S),arr=c[a.dataset.kind];arr.splice(+a.dataset.i,1);save();const y=$('view').scrollTop;render();$('view').scrollTop=y;snack('Запись удалена',b)},
     edit:()=>carForm(c),
-    cal:()=>addToCalendar(c,a.dataset.f),
+    cal:()=>{const ds=calDates(c);if(a.dataset.f)addToCalendar(c,a.dataset.f);else if(ds.length===1)addToCalendar(c,ds[0][0]);else calSheet(c,ds)},
     noimg:()=>{const b=JSON.stringify(S);delete c.img;save();render();snack('Вернули рисунок',b)},
     del:()=>{const b=JSON.stringify(S);S=S.filter(x=>x!==c);cur=Math.max(0,Math.min(cur,S.length-1));view='home';save();render();snack('Машина удалена',b)}
   })[a.dataset.act]?.();
@@ -312,6 +500,17 @@ $('editTop').onclick=()=>{detEdit=!detEdit;const y=$('view').scrollTop;render();
 // ---------- Календарь: кнопка открывает календарь телефона с готовым событием ----------
 const inApp=()=>!!(window.AndroidApp&&window.AndroidApp.addToCalendar);
 const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
+// Какие сроки можно добавить в календарь
+const calDates=c=>[['osago','ОСАГО'],['inspect','Техосмотр']].filter(([k])=>on(c,k)&&c[k]);
+// Если указаны оба срока — спрашиваем, какой добавить
+function calSheet(c,ds){onSave=null;D=null;RS=null;BFS=null;
+  $('form').innerHTML=`<div class="h"></div><h3>Синхронизация с календарём</h3>
+   <p class="tip" style="font-size:15px">Выберите срок — откроется календарь телефона с готовым событием. Напоминание можно выбрать там же.</p>
+   ${ds.map(([k,l])=>`<div class="bkrow"><div><b>${l}</b><span>действует до ${esc(fmtD(c[k]))}</span></div><button type="button" class="btn" data-calk="${k}">В календарь</button></div>`).join('')}
+   <div class="acts"><button type="button" class="btn g" id="cancel">Закрыть</button></div>`;
+  $('scrim').classList.add('open');calCar=c}
+let calCar=null;
+$('form').addEventListener('click',e=>{const t=e.target.closest('[data-calk]');if(t&&calCar)addToCalendar(calCar,t.dataset.calk)});
 function addToCalendar(c,k){const d=c[k];if(!d)return;
   const what=k==='osago'?'ОСАГО':'техосмотр',who=[nameOf(c),on(c,'plate')&&c.plate?plateTxt(c.plate):''].filter(Boolean).join(', ')||'машина';
   const title=`Заканчивается ${what} — ${who}`,desc=`${k==='osago'?'ОСАГО':'Техосмотр'} действует до ${fmtD(d)}. Запись из приложения «Мои машины».`;
@@ -327,7 +526,7 @@ window.onCalendarFail=()=>snack('Не нашлось приложения кал
 // ---------- Резервная копия в файл ----------
 const BK_APP='mycars';
 const today=()=>shift(0);
-function bkSheet(extra){onSave=null;D=null;const n=S.length;
+function bkSheet(extra){onSave=null;D=null;RS=null;BFS=null;const n=S.length;
   $('form').innerHTML=`<div class="h"></div><h3>Резервная копия</h3>
    <p class="tip" style="font-size:15px">Копия — один файл со всеми машинами, пунктами, историей обслуживания и картинками. Сохраните его в надёжное место (облако, почта), чтобы восстановить данные на новом телефоне или после переустановки.</p>
    <div class="bkrow"><div><b>Сохранить копию</b><span>${n?'Машин: '+n:'Пока нет машин'}</span></div><button type="button" class="btn" id="bkSave" ${n?'':'disabled'}>Сохранить</button></div>
@@ -345,7 +544,7 @@ let pendingRestore=null;
 $('bkFile').onchange=()=>{const f=$('bkFile').files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{let o=null;try{o=JSON.parse(r.result)}catch(e){}
     if(!o||o.app!==BK_APP||!Array.isArray(o.cars)||!o.cars.every(c=>c&&typeof c==='object'&&c.id)){snack('Это не файл копии «Мои машины»');return}
-    o.cars.forEach(c=>{c.service=Array.isArray(c.service)?c.service:[];c.color=COLORS[c.color]?c.color:0});
+    o.cars.forEach(c=>{c.service=Array.isArray(c.service)?c.service:[];c.buys=Array.isArray(c.buys)?c.buys:[];fixDates(c);c.color=COLORS[c.color]?c.color:0});
     pendingRestore=o.cars;
     bkSheet(`<div class="bkwarn">В копии ${o.created?'от '+esc(fmtD(o.created))+' ':''}машин: <b>${o.cars.length}</b>. Сейчас в приложении машин: <b>${S.length}</b> — они будут заменены.
       <div class="brow"><button type="button" class="btn" id="bkReplace">Заменить данные</button></div></div>`)};
@@ -357,13 +556,13 @@ $('form').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
   if(t.id==='bkReplace'&&pendingRestore){const b=JSON.stringify(S);S=pendingRestore;pendingRestore=null;cur=0;view='home';
     const ok=save();close();render();snack(ok?'Данные восстановлены из копии':'Восстановлено, но не всё поместилось в память',b)}});
 $('undo').onclick=()=>{if(last){S=JSON.parse(last);last=null;save();render()}$('snack').classList.remove('open')};
-$('back').onclick=()=>{view='home';cur=Math.max(0,S.findIndex(x=>x.id===openId));render()};
+$('back').onclick=()=>{if(view==='stats'){view='car';render();$('view').scrollTop=0;return}view='home';cur=Math.max(0,S.findIndex(x=>x.id===openId));render()};
 $('addTop').onclick=()=>carForm();
 document.addEventListener('keydown',e=>{if(view!=='home'||$('scrim').classList.contains('open'))return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){cur=Math.max(0,Math.min(S.length,cur+(e.key==='ArrowRight'?1:-1)));render()}});
 
 // Системная кнопка «Назад»: закрыть окно, выйти из редактирования, вернуться в основное меню, иначе выйти
-window.appBack=()=>{if($('scrim').classList.contains('open')){close();return true}if(view==='car'&&detEdit){detEdit=false;render();return true}if(view==='car'){$('back').onclick();return true}return false};
+window.appBack=()=>{if($('scrim').classList.contains('open')){close();return true}if(view==='car'&&detEdit){detEdit=false;render();return true}if(view!=='home'){$('back').onclick();return true}return false};
 render();
 }
 </script>
