@@ -72,6 +72,7 @@ div.tile{cursor:default}.tile .mut{font-size:13px;color:#9a9a9a}
 .catc{margin-top:2px}.catc .chip.sel{background:#ffcc33;color:#1a1a1a;border-color:#ffcc33;font-weight:500}
 .bkrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#121212;border-radius:16px;padding:14px 14px 14px 16px;margin-top:12px}
 .bkrow div{display:flex;flex-direction:column}.bkrow span{font-size:13px;color:#9a9a9a}.bkrow .btn{flex:none}
+.mopt{display:flex;flex-direction:column;gap:6px;margin-top:12px}.mopt .btn{align-self:flex-start}.mopt span{font-size:13px;color:#e9d9a6}
 .bkwarn{margin-top:14px;padding:14px 16px;border-radius:16px;background:#3a2f10;color:#ffe08a;font-size:15px}
 .hbtns{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}.hbtns .phb{position:static;width:48px;height:48px;background:#ffcc33;color:#1a1a1a}
 .hbtns .phb.g{background:#3a3a3a;color:#fff}#editTop.on{background:#ffcc33;color:#1a1a1a}
@@ -122,7 +123,7 @@ div.tile{cursor:default}.tile .mut{font-size:13px;color:#9a9a9a}
 .snack{position:absolute;left:12px;right:12px;bottom:20px;background:#e8e8e8;color:#1a1a1a;border-radius:10px;padding:6px 8px 6px 16px;display:none;align-items:center;justify-content:space-between;font-size:14px;z-index:6}.snack.open{display:flex}
 .snack button{border:0;background:none;color:#8a6a00;font-weight:700;height:40px;padding:0 10px;cursor:pointer}
 </style>
-    <div class="top"><button class="ib" id="back" aria-label="Назад" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15.4 6 14 4.6 6.6 12l7.4 7.4 1.4-1.4-6-6z" fill="currentColor"/></svg></button><h2 id="ttl">Мои машины</h2><span style="flex:1"></span><button class="ib" id="editTop" aria-label="Редактировать" title="Редактировать" aria-pressed="false" hidden></button><button class="ib" id="bkTop" aria-label="Резервная копия" title="Резервная копия"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L14 10h7V3l-2.64 2.64A8.97 8.97 0 0 0 12 3zm-1 5v5l4.25 2.52.77-1.28L12.5 12.2V8z" fill="currentColor"/></svg></button><button class="ib" id="addTop" aria-label="Добавить машину"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M11 5h2v14h-2zM5 11h14v2H5z" fill="currentColor"/></svg></button></div>
+    <div class="top"><button class="ib" id="back" aria-label="Назад" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15.4 6 14 4.6 6.6 12l7.4 7.4 1.4-1.4-6-6z" fill="currentColor"/></svg></button><h2 id="ttl">Мои машины</h2><span style="flex:1"></span><button class="ib" id="editTop" aria-label="Редактировать" title="Редактировать" aria-pressed="false" hidden></button><button class="ib" id="bkTop" aria-label="Копия и синхронизация" title="Копия и синхронизация"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L14 10h7V3l-2.64 2.64A8.97 8.97 0 0 0 12 3zm-1 5v5l4.25 2.52.77-1.28L12.5 12.2V8z" fill="currentColor"/></svg></button><button class="ib" id="addTop" aria-label="Добавить машину"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M11 5h2v14h-2zM5 11h14v2H5z" fill="currentColor"/></svg></button></div>
     <div class="body" id="view"></div>
     <div class="snack" id="snack"><span id="snackT"></span><button id="undo">Отменить</button></div>
     <input type="file" id="file" accept="image/png,.png" hidden>
@@ -193,9 +194,29 @@ function seed(){return [
 const nd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return s||'';const y=+m[1];return y<100?String(2000+y)+'-'+m[2]+'-'+m[3]:s};
 function fixDates(c){c.osago=nd(c.osago);c.inspect=nd(c.inspect);for(const k of ['service','buys'])(c[k]||[]).forEach(r=>{r.d=nd(r.d)})}
 let S;try{S=JSON.parse(localStorage.getItem('cars-proto'))}catch(e){}
-if(Array.isArray(S))S.forEach(fixDates);
+// ---------- Синхронизация: метки изменений ----------
+// Машина: _t[пункт] — когда менялся этот пункт, _fh[пункт] — его отпечаток; upd — самое позднее изменение машины.
+// Запись обслуживания/покупка: id. Удалённые записи — c.gone=[{id,at}], удалённые машины — DEL=[{id,at}].
+// По этим меткам при объединении понятно, что новее и что удалено (пригодится и для облака).
+let DEL=[];try{DEL=JSON.parse(localStorage.getItem('cars-del'))||[]}catch(e){}
+const hsh=s=>{let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return (x>>>0).toString(36)};
+const RECK=['service','buys'];
+const SKIP=['id','upd','_h','_t','_fh','service','buys','gone'];
+const fkeys=c=>[...new Set([...Object.keys(c),...Object.keys(c._fh||{})])].filter(k=>!SKIP.includes(k));
+const fh=v=>hsh(String(JSON.stringify(v)));
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function prep(c,legacy){
+  for(const k of RECK){c[k]=Array.isArray(c[k])?c[k]:[];const seen=new Set();
+    c[k].forEach(r=>{if(!r.id)r.id='r'+hsh(k+JSON.stringify([r.d,r.km,Array.isArray(r.items)?r.items:[{what:r.what,cost:r.cost}]]));let id=r.id,n=1;while(seen.has(id))id=r.id+'-'+(n++);r.id=id;seen.add(id)})}
+  c.gone=Array.isArray(c.gone)?c.gone:[];
+  if(!c._t||!c._fh){const t=c.upd||(legacy?1:Date.now());c._t={};c._fh={};for(const k of fkeys(c)){c._t[k]=t;c._fh[k]=fh(c[k])}c.upd=t;delete c._h}}
+function stamp(){const now=Date.now();for(const c of S){prep(c,false);
+  for(const k of fkeys(c)){const x=fh(c[k]);if(x!==c._fh[k]){c._fh[k]=x;c._t[k]=now}}
+  c.upd=Math.max(1,...Object.values(c._t))}}
+const save=()=>{try{stamp();localStorage.setItem('cars-proto',JSON.stringify(S));localStorage.setItem('cars-del',JSON.stringify(DEL));return true}catch(e){return false}};
+const snap=()=>JSON.stringify({S,DEL});
+if(Array.isArray(S))S.forEach(c=>{fixDates(c);prep(c,true)});
 if(!Array.isArray(S))S=[];
-const save=()=>{try{localStorage.setItem('cars-proto',JSON.stringify(S));return true}catch(e){return false}};
 let view='home',cur=0,openId=null,last=null,snackT,detEdit=false;
 const PEN='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 17.2V20h2.8l8.3-8.3-2.8-2.8zm15.7-7.6a1 1 0 0 0 0-1.4l-1.9-1.9a1 1 0 0 0-1.4 0l-1.5 1.5 2.8 2.8z" fill="currentColor"/></svg>';
 const CAL='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2z" fill="currentColor"/></svg>';
@@ -307,7 +328,7 @@ function drawRec(){const K=REC[RS.kind],n=RS.items.length;
   onSave=()=>{recCollect();const {c,kind}=RS,k=numOrEmpty(String(RS.km).trim());
     let items=RS.items.map(x=>({what:x.what.trim(),cost:numOrEmpty(String(x.cost).trim())})).filter(x=>x.what||has(x.cost));
     if(!items.length)items=[{what:'',cost:''}];
-    (c[kind]=c[kind]||[]).push({d:RS.d,km:k,items});
+    (c[kind]=c[kind]||[]).push({id:newId('r'),d:RS.d,km:k,items});
     if(kind==='service'&&has(k)&&(!has(c.mileage)||k>c.mileage))c.mileage=k;
     RS=null;save();snack(REC[kind].done)}}
 $('form').addEventListener('click',e=>{if(!RS)return;const t=e.target.closest('button');if(!t)return;
@@ -453,7 +474,7 @@ function carForm(c){const nw=!c;c=c||{cat:'',osago:'',inspect:'',make:'',model:'
    const d={cat:D.cat,osago:nd(D.osago),inspect:nd(D.inspect),make:D.make.trim(),model:D.model.trim(),plate:p,year:numOrEmpty(String(D.year).trim()),color:D.color,mileage:numOrEmpty(String(D.mileage).trim()),
      fuel:String(D.fuel||'').trim(),vin:String(D.vin||'').trim().toUpperCase(),sts:String(D.sts||'').trim(),hidden:D.hidden,order:tokens(D),
      extra:D.extra.map(x=>({id:x.id,l:x.l.trim(),v:x.v.trim()})).filter(x=>x.l||x.v)};
-   if(nw){S.push({id:'c'+Date.now(),osago:'',inspect:'',service:[],buys:[],...d});cur=S.length-1;view='home'}else Object.assign(c,d);
+   if(nw){S.push({id:newId('c'),osago:'',inspect:'',service:[],buys:[],...d});cur=S.length-1;view='home'}else Object.assign(c,d);
    save();snack(nw?'Машина добавлена':'Данные сохранены')}}
 $('form').addEventListener('click',e=>{if(!D||!$('editMode'))return;const t=e.target.closest('button');if(!t)return;
   if(t.dataset.cat){D.cat=D.cat===t.dataset.cat?'':t.dataset.cat;$('form').querySelectorAll('[data-cat]').forEach(b=>{const s=b.dataset.cat===D.cat;b.classList.toggle('sel',s);b.setAttribute('aria-checked',s)});return}
@@ -478,11 +499,11 @@ $('view').addEventListener('click',e=>{
     buy:()=>recSheet(c,'buys'),
     bf:()=>bfSheet(a.dataset.kind),
     stats:()=>{view='stats';render();$('view').scrollTop=0},
-    rdel:()=>{const b=JSON.stringify(S),arr=c[a.dataset.kind];arr.splice(+a.dataset.i,1);save();const y=$('view').scrollTop;render();$('view').scrollTop=y;snack('Запись удалена',b)},
+    rdel:()=>{const b=snap(),arr=c[a.dataset.kind],gone=arr.splice(+a.dataset.i,1)[0];if(gone&&gone.id)(c.gone=c.gone||[]).push({id:gone.id,at:Date.now()});save();const y=$('view').scrollTop;render();$('view').scrollTop=y;snack('Запись удалена',b)},
     edit:()=>carForm(c),
     cal:()=>{const ds=calDates(c);if(a.dataset.f)addToCalendar(c,a.dataset.f);else if(ds.length===1)addToCalendar(c,ds[0][0]);else calSheet(c,ds)},
-    noimg:()=>{const b=JSON.stringify(S);delete c.img;save();render();snack('Вернули рисунок',b)},
-    del:()=>{const b=JSON.stringify(S);S=S.filter(x=>x!==c);cur=Math.max(0,Math.min(cur,S.length-1));view='home';save();render();snack('Машина удалена',b)}
+    noimg:()=>{const b=snap();delete c.img;save();render();snack('Вернули рисунок',b)},
+    del:()=>{const b=snap();DEL=DEL.filter(x=>x.id!==c.id);DEL.push({id:c.id,at:Date.now()});S=S.filter(x=>x!==c);cur=Math.max(0,Math.min(cur,S.length-1));view='home';save();render();snack('Машина удалена',b)}
   })[a.dataset.act]?.();
 });
 // Замена картинки на свою PNG
@@ -493,12 +514,12 @@ $('file').onchange=()=>{const f=$('file').files[0],c=S.find(x=>x.id===photoFor);
   const url=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{const k=Math.min(1,900/im.naturalWidth),cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);
     cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
-    const b=JSON.stringify(S);c.img=cv.toDataURL('image/png');const ok=save();render();
+    const b=snap();c.img=cv.toDataURL('image/png');const ok=save();render();
     snack(ok?'Картинка заменена':'Картинка заменена, но не сохранится после перезагрузки: файл слишком большой',b)};
   im.onerror=()=>{URL.revokeObjectURL(url);snack('Не удалось открыть картинку')};im.src=url};
 $('editTop').onclick=()=>{detEdit=!detEdit;const y=$('view').scrollTop;render();$('view').scrollTop=detEdit?0:y};
 // ---------- Календарь: кнопка открывает календарь телефона с готовым событием ----------
-const inApp=()=>!!(window.AndroidApp&&window.AndroidApp.addToCalendar);
+const inApp=()=>!!(NAT()&&NAT().addToCalendar);
 const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
 // Какие сроки можно добавить в календарь
 const calDates=c=>[['osago','ОСАГО'],['inspect','Техосмотр']].filter(([k])=>on(c,k)&&c[k]);
@@ -514,7 +535,7 @@ $('form').addEventListener('click',e=>{const t=e.target.closest('[data-calk]');i
 function addToCalendar(c,k){const d=c[k];if(!d)return;
   const what=k==='osago'?'ОСАГО':'техосмотр',who=[nameOf(c),on(c,'plate')&&c.plate?plateTxt(c.plate):''].filter(Boolean).join(', ')||'машина';
   const title=`Заканчивается ${what} — ${who}`,desc=`${k==='osago'?'ОСАГО':'Техосмотр'} действует до ${fmtD(d)}. Запись из приложения «Мои машины».`;
-  if(inApp()){window.AndroidApp.addToCalendar(title,desc,d);return}
+  if(inApp()){const r=NAT().addToCalendar(title,desc,d);if(r&&r.then)r.then(ok=>{if(!ok)window.onCalendarFail()});return}
   if(inFrame){snack('В прототипе календарь не открыть — в приложении откроется календарь телефона');return}
   // обычный браузер: файл .ics, который открывается календарём
   const ymd=d.replace(/-/g,''),n=parse(d);n.setDate(n.getDate()+1);const nx=key(n).replace(/-/g,'');
@@ -522,40 +543,67 @@ function addToCalendar(c,k){const d=c[k];if(!d)return;
     'DTSTART;VALUE=DATE:'+ymd,'DTEND;VALUE=DATE:'+nx,'SUMMARY:'+title.replace(/[,;]/g,'\\$&'),'DESCRIPTION:'+desc.replace(/[,;]/g,'\\$&'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   dl(new Blob([ics],{type:'text/calendar'}),'mycars-'+k+'.ics')}
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
-window.onCalendarFail=()=>snack('Не нашлось приложения календаря на телефоне');
-// ---------- Резервная копия в файл ----------
+window.onCalendarFail=()=>snack('Не удалось открыть календарь');
+// ---------- Копия и синхронизация через файл ----------
 const BK_APP='mycars';
 const today=()=>shift(0);
+const NAT=()=>window.AndroidApp||window.DesktopApp||null;  // телефон или программа для Windows
 function bkSheet(extra){onSave=null;D=null;RS=null;BFS=null;const n=S.length;
-  $('form').innerHTML=`<div class="h"></div><h3>Резервная копия</h3>
-   <p class="tip" style="font-size:15px">Копия — один файл со всеми машинами, пунктами, историей обслуживания и картинками. Сохраните его в надёжное место (облако, почта), чтобы восстановить данные на новом телефоне или после переустановки.</p>
-   <div class="bkrow"><div><b>Сохранить копию</b><span>${n?'Машин: '+n:'Пока нет машин'}</span></div><button type="button" class="btn" id="bkSave" ${n?'':'disabled'}>Сохранить</button></div>
-   <div class="bkrow"><div><b>Восстановить из копии</b><span>Текущие данные заменятся данными из файла</span></div><button type="button" class="btn g" id="bkLoad">Выбрать файл</button></div>
+  $('form').innerHTML=`<div class="h"></div><h3>Копия и синхронизация</h3>
+   <p class="tip" style="font-size:15px">Файл копии хранит все машины, записи, покупки и картинки. Чтобы перенести изменения между телефоном и компьютером, сохраните копию на одном устройстве и откройте её на другом — данные объединятся.</p>
+   <div class="bkrow"><div><b>Сохранить копию</b><span>${n?'Машин: '+n:'Пока нет машин'}</span></div><button type="button" class="btn" id="bkSave" ${n||DEL.length?'':'disabled'}>Сохранить</button></div>
+   <div class="bkrow"><div><b>Открыть копию</b><span>Объединить с этими данными или заменить их</span></div><button type="button" class="btn g" id="bkLoad">Выбрать файл</button></div>
    ${extra||''}
    <div class="acts"><button type="button" class="btn g" id="cancel">Закрыть</button></div>`;
   $('scrim').classList.add('open')}
-function bkSave(){const name='MyCars-копия-'+today()+'.json';
-  const json=JSON.stringify({app:BK_APP,version:1,created:today(),cars:S},null,1);
-  if(window.AndroidApp&&window.AndroidApp.saveBackup){window.AndroidApp.saveBackup(json,name);return}
+function bkSave(){stamp();const name='MyCars-копия-'+today()+'.json';
+  const json=JSON.stringify({app:BK_APP,version:2,created:today(),saved:Date.now(),cars:S,deleted:DEL},null,1);
+  const n=NAT();if(n&&n.saveBackup){const r=n.saveBackup(json,name);if(r&&r.then)r.then(x=>window.onBackupSaved(x));return}
   if(inFrame){snack('В прототипе файл не сохранить — в приложении откроется выбор папки');return}
   dl(new Blob([json],{type:'application/json'}),name);close();snack('Копия сохранена в «Загрузки»')}
 window.onBackupSaved=ok=>{if(ok===true){close();snack('Копия сохранена')}else if(ok===false)snack('Не удалось сохранить копию')};
+// Объединение: новые машины и записи добавляются; у машины, которая есть в обоих местах, берутся более свежие данные;
+// записи объединяются; удалённое на любом из устройств удаляется (если машину не меняли уже после удаления).
+function mergeIn(cars,del){const r={add:0,upd:0,rec:0,rm:0};
+  const allDel=[...DEL];for(const d of del||[]){const m=allDel.find(x=>x.id===d.id);if(!m)allDel.push(d);else if(d.at>m.at)m.at=d.at}
+  for(const inc of cars){const mine=S.find(c=>c.id===inc.id);
+    if(!mine){const d=allDel.find(x=>x.id===inc.id);if(d&&!(inc.upd>d.at))continue;S.push(inc);r.add++;continue}
+    // каждый пункт берём оттуда, где он менялся позже
+    let ch=false;for(const k of new Set([...Object.keys(inc._t||{}),...Object.keys(mine._t||{})])){
+      if(k==='mileage'&&has(inc.mileage)&&has(mine.mileage))continue; // пробег — ниже
+      if((inc._t[k]||0)>(mine._t[k]||0)){if(k in inc)mine[k]=inc[k];else delete mine[k];mine._t[k]=inc._t[k];mine._fh[k]=inc._fh[k]??fh(inc[k]);ch=true}}
+    // пробег только растёт: берём больший
+    if(has(inc.mileage)&&has(mine.mileage)){const v=Math.max(+inc.mileage,+mine.mileage),t=Math.max(inc._t.mileage||0,mine._t.mileage||0);
+      if(v!==+mine.mileage||t!==mine._t.mileage){mine.mileage=v;mine._fh.mileage=fh(v);mine._t.mileage=t;ch=true}}
+    if(ch){mine.upd=Math.max(1,...Object.values(mine._t));r.upd++}
+    const gone=[...mine.gone];for(const g of inc.gone||[])if(!gone.some(x=>x.id===g.id))gone.push(g);mine.gone=gone;
+    const gid=new Set(gone.map(x=>x.id));
+    for(const k of RECK){const have=new Set(mine[k].map(x=>x.id));
+      for(const x of inc[k]||[])if(!have.has(x.id)&&!gid.has(x.id)){mine[k].push(x);r.rec++}
+      const before=mine[k].length;mine[k]=mine[k].filter(x=>!gid.has(x.id));r.rm+=before-mine[k].length}}
+  for(const d of allDel){const c=S.find(x=>x.id===d.id);if(c&&!(c.upd>d.at)){S=S.filter(x=>x!==c);r.rm++}}
+  DEL=allDel;return r}
 let pendingRestore=null;
-$('bkFile').onchange=()=>{const f=$('bkFile').files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{let o=null;try{o=JSON.parse(r.result)}catch(e){}
+$('bkFile').onchange=()=>{const f=$('bkFile').files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{let o=null;try{o=JSON.parse(rd.result)}catch(e){}
     if(!o||o.app!==BK_APP||!Array.isArray(o.cars)||!o.cars.every(c=>c&&typeof c==='object'&&c.id)){snack('Это не файл копии «Мои машины»');return}
-    o.cars.forEach(c=>{c.service=Array.isArray(c.service)?c.service:[];c.buys=Array.isArray(c.buys)?c.buys:[];fixDates(c);c.color=COLORS[c.color]?c.color:0});
-    pendingRestore=o.cars;
-    bkSheet(`<div class="bkwarn">В копии ${o.created?'от '+esc(fmtD(o.created))+' ':''}машин: <b>${o.cars.length}</b>. Сейчас в приложении машин: <b>${S.length}</b> — они будут заменены.
-      <div class="brow"><button type="button" class="btn" id="bkReplace">Заменить данные</button></div></div>`)};
-  r.onerror=()=>snack('Не удалось прочитать файл');r.readAsText(f)};
+    o.cars.forEach(c=>{fixDates(c);c.color=COLORS[c.color]?c.color:0;prep(c,true)});
+    pendingRestore={cars:o.cars,deleted:Array.isArray(o.deleted)?o.deleted:[]};
+    bkSheet(`<div class="bkwarn">В копии ${o.created?'от '+esc(fmtD(o.created))+' ':''}машин: <b>${o.cars.length}</b>, здесь сейчас: <b>${S.length}</b>.
+      <div class="mopt"><button type="button" class="btn" id="bkMerge">Объединить</button><span>Добавятся новые машины, записи и покупки. Если один и тот же пункт меняли на обоих устройствах, останется более позднее изменение, а пробег — больший.</span></div>
+      <div class="mopt"><button type="button" class="btn g" id="bkReplace">Заменить полностью</button><span>Всё, что здесь сейчас, заменится данными из файла.</span></div></div>`)};
+  rd.onerror=()=>snack('Не удалось прочитать файл');rd.readAsText(f)};
 $('bkTop').onclick=()=>bkSheet();
 $('form').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.id==='bkSave')bkSave();
   if(t.id==='bkLoad'){$('bkFile').value='';$('bkFile').click()}
-  if(t.id==='bkReplace'&&pendingRestore){const b=JSON.stringify(S);S=pendingRestore;pendingRestore=null;cur=0;view='home';
-    const ok=save();close();render();snack(ok?'Данные восстановлены из копии':'Восстановлено, но не всё поместилось в память',b)}});
-$('undo').onclick=()=>{if(last){S=JSON.parse(last);last=null;save();render()}$('snack').classList.remove('open')};
+  if(t.id==='bkMerge'&&pendingRestore){const b=snap(),p=pendingRestore;pendingRestore=null;stamp();const r=mergeIn(p.cars,p.deleted);cur=0;view='home';
+    const ok=save();close();render();
+    const parts=[r.add&&'новых машин: '+r.add,r.upd&&'обновлено машин: '+r.upd,r.rec&&'новых записей: '+r.rec,r.rm&&'удалено: '+r.rm].filter(Boolean);
+    snack((ok?'':'Не всё поместилось в память. ')+(parts.length?'Объединено — '+parts.join(', '):'Данные уже совпадают'),b)}
+  if(t.id==='bkReplace'&&pendingRestore){const b=snap();S=pendingRestore.cars;DEL=pendingRestore.deleted;pendingRestore=null;cur=0;view='home';
+    const ok=save();close();render();snack(ok?'Данные заменены данными из копии':'Заменено, но не всё поместилось в память',b)}});
+$('undo').onclick=()=>{if(last){const o=JSON.parse(last);if(Array.isArray(o)){S=o}else{S=o.S;DEL=o.DEL||[]}last=null;save();render()}$('snack').classList.remove('open')};
 $('back').onclick=()=>{if(view==='stats'){view='car';render();$('view').scrollTop=0;return}view='home';cur=Math.max(0,S.findIndex(x=>x.id===openId));render()};
 $('addTop').onclick=()=>carForm();
 document.addEventListener('keydown',e=>{if(view!=='home'||$('scrim').classList.contains('open'))return;

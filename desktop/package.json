@@ -1,0 +1,34 @@
+{
+  "name": "mycars-desktop",
+  "productName": "Мои машины",
+  "version": "0.5.0",
+  "description": "Мои машины — информация по машинам, обслуживание, покупки и статистика",
+  "author": "ppok7679-web",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ru.mycars.desktop",
+    "productName": "Мои машины",
+    "artifactName": "MyCars-Setup-${version}.${ext}",
+    "files": ["main.js", "preload.js", "app/**"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Мои машины"
+    }
+  }
+}
