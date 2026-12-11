@@ -11,8 +11,8 @@ android {
         applicationId = "ru.mycars.app"
         minSdk = 26          // Android 8.0 и новее
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
     }
 
     // Постоянный ключ подписи: без него GitHub каждый раз подписывает APK новым ключом,
