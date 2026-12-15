@@ -1,7 +1,7 @@
 {
   "name": "mycars-desktop",
   "productName": "Мои машины",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Мои машины — информация по машинам, обслуживание, покупки и статистика",
   "author": "ppok7679-web",
   "license": "UNLICENSED",
@@ -9,11 +9,13 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis --x64 --publish never"
+    "pdf": "node -e \"const fs=require('fs');fs.mkdirSync('app/pdfjs',{recursive:true});for(const f of ['pdf.min.js','pdf.worker.min.js'])fs.copyFileSync('node_modules/pdfjs-dist/legacy/build/'+f,'app/pdfjs/'+f)\"",
+    "dist": "npm run pdf && electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^35.0.0",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "pdfjs-dist": "3.11.174"
   },
   "build": {
     "appId": "ru.mycars.desktop",

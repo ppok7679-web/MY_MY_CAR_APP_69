@@ -71,6 +71,21 @@ div.tile{cursor:default}.tile .mut{font-size:13px;color:#9a9a9a}
 .cmp .li{padding:8px 16px;min-height:42px}
 .cmp .rec{gap:2px;padding-top:9px;padding-bottom:9px}.cmp .ri li{padding:0;line-height:1.4}.cmp .rh .xb{width:30px;height:30px}
 .cmp .empty{padding:14px}
+.dsum{background:#242424;border-radius:24px;padding:16px 18px;margin-top:4px}.dsum small{display:block;color:#9a9a9a;font-size:13px}
+.dsum b.st{font-size:20px;margin-top:4px;display:flex}.dsum b.st::before{width:10px;height:10px;margin-top:7px}
+.dprog{height:8px;border-radius:4px;background:#3a3a3a;overflow:hidden;margin-top:14px}.dprog i{display:block;height:100%;background:#f2f2f2;border-radius:4px}
+.dpl{display:flex;justify-content:space-between;font-size:12px;color:#9a9a9a;margin-top:6px}
+.fld.din{width:auto;height:40px;padding:0 10px;flex:none}
+.scans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scanw{position:relative}
+.scan{width:100%;aspect-ratio:3/4;border:0;border-radius:16px;background:#1e1e1e;padding:0;overflow:hidden;cursor:pointer;position:relative;color:#9a9a9a;display:block}
+.scan img{width:100%;height:100%;object-fit:cover;display:block}.scan small{position:absolute;left:8px;bottom:8px;background:#000a;color:#fff;border-radius:8px;padding:2px 8px;font-size:12px}
+.scan .miss{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:13px}
+.sdel{position:absolute;top:6px;right:6px;margin:0;width:36px;height:36px;box-shadow:0 2px 8px #0008}
+.viewer{position:absolute;inset:0;background:#000;z-index:8;display:none;flex-direction:column}.viewer.open{display:flex}
+.vbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;color:#ddd;font-size:14px}
+.vimg{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;cursor:zoom-in}.vimg img{max-width:100%;max-height:100%;display:block}
+.vimg.zoom{display:block;cursor:zoom-out}.vimg.zoom img{max-width:none;max-height:none;width:220%}
+.vnav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 18px}.vnav .btn{white-space:nowrap;padding:0 16px;flex:none}.vnav .btn:disabled{opacity:.3}.vhint{font-size:12px;color:#888;text-align:center}
 .brow.ctr{justify-content:center}
 .btn.cal{display:inline-flex;align-items:center;gap:8px;height:44px;font-size:15px}.btn:disabled{opacity:.4;cursor:default}
 .catc{margin-top:2px}.catc .chip.sel{background:#ffcc33;color:#1a1a1a;border-color:#ffcc33;font-weight:500}
@@ -119,6 +134,8 @@ div.tile{cursor:default}.tile .mut{font-size:13px;color:#9a9a9a}
 .xb{width:36px;height:36px;border-radius:50%;border:0;background:#4a2220;color:#ff8a80;display:grid;place-items:center;cursor:pointer;flex:none;margin-top:6px}
 .xrow{border:1px dashed #3a3a3a;border-radius:14px;padding:2px 12px 12px;margin-top:12px}
 .tip{font-size:13px;color:#9a9a9a;margin:8px 0 0}.btn.add{width:100%;margin-top:16px}
+#form .lrow h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px}#form .lrow .btn.sm{padding:0 12px}.ro{background:#262626}
+.ro .li b{display:flex;align-items:center;gap:8px;justify-content:flex-end}.sw{width:16px;height:16px;border-radius:50%;border:1px solid #555;flex:none}
 .lbl2{font-size:13px;color:#9a9a9a;margin:16px 0 8px}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{height:40px;border-radius:20px;border:1px solid #3a3a3a;background:none;padding:0 14px;cursor:pointer}
 .fld.err{border-color:#ff6b5e}.hint{font-size:12px;color:#ff6b5e;min-height:16px;margin-top:4px}
@@ -127,11 +144,17 @@ div.tile{cursor:default}.tile .mut{font-size:13px;color:#9a9a9a}
 .snack{position:absolute;left:12px;right:12px;bottom:20px;background:#e8e8e8;color:#1a1a1a;border-radius:10px;padding:6px 8px 6px 16px;display:none;align-items:center;justify-content:space-between;font-size:14px;z-index:6}.snack.open{display:flex}
 .snack button{border:0;background:none;color:#8a6a00;font-weight:700;height:40px;padding:0 10px;cursor:pointer}
 </style>
-    <div class="top"><button class="ib" id="back" aria-label="Назад" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15.4 6 14 4.6 6.6 12l7.4 7.4 1.4-1.4-6-6z" fill="currentColor"/></svg></button><h2 id="ttl">Мои машины</h2><span style="flex:1"></span><button class="ib" id="editTop" aria-label="Редактировать" title="Редактировать" aria-pressed="false" hidden></button><button class="ib" id="bkTop" aria-label="Копия и синхронизация" title="Копия и синхронизация"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L14 10h7V3l-2.64 2.64A8.97 8.97 0 0 0 12 3zm-1 5v5l4.25 2.52.77-1.28L12.5 12.2V8z" fill="currentColor"/></svg></button><button class="ib" id="addTop" aria-label="Добавить машину"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M11 5h2v14h-2zM5 11h14v2H5z" fill="currentColor"/></svg></button></div>
+    <div class="top"><button class="ib" id="back" aria-label="Назад" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M15.4 6 14 4.6 6.6 12l7.4 7.4 1.4-1.4-6-6z" fill="currentColor"/></svg></button><h2 id="ttl">Мои машины</h2><span style="flex:1"></span><button class="ib" id="editTop" aria-label="Редактировать" title="Редактировать" aria-pressed="false" hidden></button><button class="ib" id="bkTop" aria-label="Копия и синхронизация" title="Копия и синхронизация"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L14 10h7V3l-2.64 2.64A8.97 8.97 0 0 0 12 3zm-1 5v5l4.25 2.52.77-1.28L12.5 12.2V8z" fill="currentColor"/></svg></button></div>
     <div class="body" id="view"></div>
     <div class="snack" id="snack"><span id="snackT"></span><button id="undo">Отменить</button></div>
-    <input type="file" id="file" accept="image/png,.png" hidden>
+    <input type="file" id="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp" hidden>
     <input type="file" id="bkFile" accept=".json,application/json" hidden>
+    <input type="file" id="scanFile" accept="image/*,application/pdf,.pdf" multiple hidden>
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Просмотр скана">
+      <div class="vbar"><span id="vcount"></span><button type="button" class="ib" id="vclose" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z" fill="currentColor"/></svg></button></div>
+      <div class="vimg" id="vimg"></div>
+      <div class="vnav"><button type="button" class="btn g" id="vprev">‹ Назад</button><span class="vhint">Нажмите на скан, чтобы увеличить</span><button type="button" class="btn g" id="vnext">Дальше ›</button></div>
+    </div>
     <div class="scrim" id="scrim"><form class="sheet" id="form" novalidate></form></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6a80"/><stop offset="1" stop-color="#1b2230"/></linearGradient>
@@ -219,6 +242,18 @@ function stamp(){const now=Date.now();for(const c of S){prep(c,false);
   c.upd=Math.max(1,...Object.values(c._t))}}
 const save=()=>{try{stamp();localStorage.setItem('cars-proto',JSON.stringify(S));localStorage.setItem('cars-del',JSON.stringify(DEL));return true}catch(e){return false}};
 const snap=()=>JSON.stringify({S,DEL});
+// ---------- Файлы (сканы документов) — в IndexedDB: туда помещается гораздо больше, чем в обычное хранилище ----------
+const FS={db:null,mem:new Map(),ok:false,
+  init(){return new Promise(res=>{try{const rq=indexedDB.open('mycars-files',1);
+      rq.onupgradeneeded=()=>rq.result.createObjectStore('f');
+      rq.onsuccess=()=>{FS.db=rq.result;FS.ok=true;const st=FS.db.transaction('f').objectStore('f'),cur=st.openCursor();
+        cur.onsuccess=()=>{const x=cur.result;if(x){FS.mem.set(x.key,x.value);x.continue()}else res()};cur.onerror=()=>res()};
+      rq.onerror=()=>res()}catch(e){res()}})},
+  put(id,data){FS.mem.set(id,data);if(!FS.db)return Promise.resolve(false);
+    return new Promise(res=>{try{const t=FS.db.transaction('f','readwrite');t.objectStore('f').put(data,id);t.oncomplete=()=>res(true);t.onerror=t.onabort=()=>res(false)}catch(e){res(false)}})},
+  del(id){FS.mem.delete(id);try{FS.db&&FS.db.transaction('f','readwrite').objectStore('f').delete(id)}catch(e){}},
+  refs(cars){const s=new Set();for(const c of cars)for(const k of ['osagoScans','inspectScans'])for(const id of (c[k]||[]))s.add(id);return s},
+  cleanup(){const r=FS.refs(S);for(const id of [...FS.mem.keys()])if(!r.has(id))FS.del(id)}};
 if(Array.isArray(S))S.forEach(c=>{fixDates(c);prep(c,true)});
 if(!Array.isArray(S))S=[];
 let view='home',cur=0,openId=null,last=null,snackT,detEdit=false;
@@ -229,14 +264,14 @@ const plateTxt=p=>{if(!p)return ND;const m=p.match(/^(.)(\d{3})(..)(\d{2,3})$/);
 const plateHtml=p=>{if(!p)return '<div class="pl" style="color:#9a9a9a;margin-top:10px">Госномер: данных нет</div>';const m=p.match(/^(.\d{3}..)(\d{2,3})$/);if(!m)return `<span class="plate"><span class="m">${esc(p)}</span></span>`;
   const a=m[1];return `<span class="plate"><span class="m">${esc(a[0]+' '+a.slice(1,4)+' '+a.slice(4))}</span><span class="r">${esc(m[2])}<small>RUS<i></i></small></span></span>`};
 const PH='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-const carSvg=c=>`<div class="pic">${c.img&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(c.img)?`<img src="${c.img}" alt="${esc(c.make+' '+c.model)}">`
+const carSvg=c=>`<div class="pic">${c.img&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(c.img)?`<img src="${c.img}" alt="${esc(c.make+' '+c.model)}">`
   :`<svg viewBox="0 0 320 130" style="color:${COLORS[c.color][1]}" role="img" aria-label="${esc(c.make+' '+c.model)}"><use href="#car"/></svg>`}</div>`;
 function st(date,soon=30){if(!date)return [ND,'Указать','warn'];const n=left(date);
   return n<0?[fmtD(date),'Истёк '+(-n)+' дн. назад','bad']:n<=soon?[fmtD(date),'Осталось '+n+' дн.','warn']:[fmtD(date),'Действует','ok']}
 function nextTo(c){if(!has(c.mileage))return null;const kms=c.service.map(s=>s.km).filter(has);const lastKm=kms.length?Math.max(...kms):0;const nx=(lastKm||Math.floor(c.mileage/TO_KM)*TO_KM)+TO_KM;return nx-c.mileage}
 function tiles(c){const o=st(c.osago),t=st(c.inspect,60),n=nextTo(c),out=[];
-  if(on(c,'osago'))out.push(`<button class="tile" data-act="docs" data-f="osago"><small>ОСАГО</small><b>${o[0]}</b><span class="st ${o[2]}">${o[1]}</span></button>`);
-  if(on(c,'inspect'))out.push(`<button class="tile" data-act="docs" data-f="inspect"><small>Техосмотр</small><b>${t[0]}</b><span class="st ${t[2]}">${on(c,'year')&&has(c.year)&&c.year>=new Date().getFullYear()-4&&!c.inspect?'Не нужен до 4 лет':t[1]}</span></button>`);
+  if(on(c,'osago'))out.push(`<button class="tile" data-act="doc" data-f="osago"><small>ОСАГО</small><b>${o[0]}</b><span class="st ${o[2]}">${o[1]}</span></button>`);
+  if(on(c,'inspect'))out.push(`<button class="tile" data-act="doc" data-f="inspect"><small>Техосмотр</small><b>${t[0]}</b><span class="st ${t[2]}">${on(c,'year')&&has(c.year)&&c.year>=new Date().getFullYear()-4&&!c.inspect?'Не нужен до 4 лет':t[1]}</span></button>`);
   if(on(c,'mileage'))out.push(`<button class="tile" data-act="km"><small>Пробег</small><b>${km(c.mileage)}</b><span class="st ${has(c.mileage)?'ok':'warn'}">${has(c.mileage)?'Обновить':'Указать'}</span></button>`,
     `<button class="tile" data-act="svc"><small>Следующее ТО</small><b>${n==null?ND:n<=0?'Пора':'через '+km(n)}</b><span class="st ${n==null?'warn':n<=0?'bad':n<2000?'warn':'ok'}">${n==null?'Нужен пробег':'каждые '+km(TO_KM)}</span></button>`);
   return out.length?`<div class="tiles">${out.join('')}</div>`:''}
@@ -397,12 +432,92 @@ $('view').addEventListener('click',e=>{const t=e.target.closest('.bar');if(!t||v
   const c=S.find(x=>x.id===openId);statTip(c,+t.dataset.i)});
 function statTip(c,i){const el=$('ctip');if(!el)return;const b=[...document.querySelectorAll('.bar')][i];
   const lab=b.getAttribute('aria-label').split(':')[0];el.innerHTML=`<b>${esc(lab)}</b> · обслуживание ${esc(b.dataset.s1||'')} · покупки ${esc(b.dataset.s2||'')}`}
+// ---------- Экран документа: ОСАГО или техосмотр ----------
+const DOCS={osago:{t:'ОСАГО',scanT:'Скан полиса',soon:30,from:'osagoFrom',scans:'osagoScans',year:true},
+            inspect:{t:'Техосмотр',scanT:'Диагностическая карта',soon:60,from:'inspectFrom',scans:'inspectScans'}};
+let docK='osago',docEdit=false;
+const addYear=s=>{const d=parse(s);d.setFullYear(d.getFullYear()+1);d.setDate(d.getDate()-1);return key(d)};
+const SCAN_PH='<svg width="28" height="28" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z" fill="currentColor"/></svg>';
+function docView(c){const K=DOCS[docK],to=c[docK]||'',from=c[K.from]||'',sc=c[K.scans]||[],ed=docEdit;
+  let stt,cls;if(!to){stt='Срок не указан';cls='warn'}else{const n=left(to);
+    if(n<0){stt='Истёк '+(-n)+' дн. назад';cls='bad'}else if(n<=K.soon){stt='Осталось '+n+' дн.';cls='warn'}else{stt='Действует, осталось '+n+' дн.';cls='ok'}}
+  let prog='';if(from&&to&&to>=from){const all=(parse(to)-parse(from))/864e5+1,gone=Math.min(all,Math.max(0,(parse(shift(0))-parse(from))/864e5+1));
+    prog=`<div class="dprog" role="img" aria-label="Прошло ${Math.round(gone)} из ${Math.round(all)} дней"><i style="width:${gone/all*100}%"></i></div><div class="dpl"><span>${fmtD(from)}</span><span>${fmtD(to)}</span></div>`}
+  const who=[nameOf(c),on(c,'plate')&&c.plate?plateTxt(c.plate):''].filter(Boolean).join(' · ');
+  const row=(id,l,v)=>`<div class="li"><span>${l}</span>${ed?`<input class="fld din" type="date" id="${id}" value="${esc(v)}" aria-label="${l}">`:`<b>${v?fmtD(v):ND}</b>`}</div>`;
+  const bad=from&&to&&from>to;
+  return `<div class="sec">
+   <div class="dsum"><small>${esc(who||'Машина')}</small><b class="st ${cls}">${stt}</b>${prog}</div>
+   <h4>Срок действия</h4>
+   <div class="list cmp">${row('dfrom','Дата начала действия',from)}${row('dto','Дата окончания',to)}</div>
+   ${bad?'<p class="hint" style="margin:6px 4px 0">Дата окончания раньше даты начала — проверьте даты</p>':''}
+   ${ed&&K.year?'<p class="tip" style="margin:8px 4px 0">Если указать только дату начала, окончание поставится само — через год.</p>':''}
+   <div class="sech"><h4>${K.scanT}${sc.length?' · '+sc.length+' стр.':''}</h4>${ed?`<button type="button" class="fbtn on" data-act="scanadd">+ Загрузить</button>`:''}</div>
+   ${sc.length?`<div class="scans">${sc.map((id,i)=>{const src=FS.mem.get(id);
+      return `<div class="scanw"><button type="button" class="scan" data-act="scanview" data-i="${i}" aria-label="Открыть страницу ${i+1}">${src&&/^data:image\/(jpeg|png|webp);base64,/.test(src)?`<img src="${src}" alt="">`:`<span class="miss">${SCAN_PH}<br>${FS.ok?'Файл не найден':'Загружается…'}</span>`}<small>Стр. ${i+1}</small></button>
+        ${ed?`<button type="button" class="xb sdel" data-act="scandel" data-i="${i}" aria-label="Удалить страницу ${i+1}" title="Удалить"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 11h14v2H5z" fill="currentColor"/></svg></button>`:''}</div>`}).join('')}</div>`
+     :`<div class="list"><div class="empty">${ed?'Нажмите «+ Загрузить», чтобы добавить фото, скан или PDF. Можно выбрать несколько файлов.':'Сканов пока нет. Нажмите карандаш вверху справа, чтобы добавить.'}</div></div>`}
+  </div>`}
+// изменение дат — сразу сохраняется
+$('view').addEventListener('change',e=>{if(view!=='doc'||!/^d(from|to)$/.test(e.target.id))return;const c=S.find(x=>x.id===openId);if(!c)return;
+  const K=DOCS[docK],v=nd(e.target.value);
+  if(e.target.id==='dfrom'){c[K.from]=v;if(K.year&&v&&!c[docK])c[docK]=addYear(v)}else c[docK]=v;
+  save();const y=$('view').scrollTop;render();$('view').scrollTop=y;snack('Сохранено')});
+// загрузка сканов: уменьшаем до 2000 px по большей стороне и сохраняем как JPEG
+function loadScan(f){return new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');
+    cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(u);res(cv.toDataURL('image/jpeg',0.85))};
+  im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
+// PDF: каждая страница становится отдельной картинкой. На телефоне страницы рисует Android, на компьютере и здесь — pdf.js
+const PDF_MAX=30;
+const isPdf=f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+const readB64=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>res('');r.readAsDataURL(f)});
+const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function getPdfjs(){if(window.pdfjsLib)return window.pdfjsLib;
+  for(const base of ['pdfjs/','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/']){
+    try{await loadJs(base+'pdf.min.js');if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';return pdfjsLib}}catch(e){}}
+  return null}
+async function pdfPages(f){const n=NAT();
+  if(n&&n.pdfToImages){const b64=await readB64(f);if(!b64)return {err:'read'};
+    let o={};try{o=JSON.parse(n.pdfToImages(b64,PDF_MAX))}catch(e){return {err:'render'}}
+    return o.error?{err:o.error==='password'?'password':'render'}:{pages:o.pages||[],total:o.total||0}}
+  const lib=await getPdfjs();if(!lib)return {err:'nolib'};
+  try{const doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,pages=[],N=Math.min(doc.numPages,PDF_MAX);
+    for(let i=1;i<=N;i++){const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),k=1600/Math.max(v0.width,v0.height),v=pg.getViewport({scale:k});
+      const cv=document.createElement('canvas');cv.width=Math.round(v.width);cv.height=Math.round(v.height);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);
+      await pg.render({canvasContext:g,viewport:v}).promise;pages.push(cv.toDataURL('image/jpeg',0.85))}
+    return {pages,total:doc.numPages}}
+  catch(e){return {err:e&&e.name==='PasswordException'?'password':'render'}}}
+$('scanFile').onchange=async()=>{const fs=[...$('scanFile').files],c=S.find(x=>x.id===openId);if(!fs.length||!c)return;
+  const K=DOCS[docK],b=snap();let n=0,bad=0,lost=false;const msg=[];
+  const add=async d=>{const id=newId('f');if(!(await FS.put(id,d)))lost=true;(c[K.scans]=c[K.scans]||[]).push(id);n++};
+  for(const f of fs){
+    if(isPdf(f)){snack('Обрабатываю PDF «'+f.name+'»…');await new Promise(r=>setTimeout(r,30));const r=await pdfPages(f);
+      if(r.err){msg.push(r.err==='password'?'PDF «'+f.name+'» защищён паролем':r.err==='nolib'?'Не удалось открыть PDF: нет модуля чтения PDF':'Не удалось открыть PDF «'+f.name+'»');continue}
+      for(const d of r.pages)await add(d);if(r.total>r.pages.length)msg.push('из PDF взяты первые '+r.pages.length+' стр. из '+r.total);continue}
+    const d=await loadScan(f);if(!d){bad++;continue}await add(d)}
+  save();render();
+  if(bad)msg.push('не удалось открыть: '+bad+' (нужно фото, картинка или PDF)');if(lost)msg.push('сканы не сохранятся после перезапуска — нет доступа к хранилищу');
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);snack([n?'Добавлено страниц: '+n:'',...msg.map(cap)].filter(Boolean).join('. ')||'Ничего не добавлено',n?b:null)};
+// просмотр на весь экран
+let VW={c:null,i:0};
+function openViewer(c,i){VW={c,i};drawViewer();$('viewer').classList.add('open');$('vclose').focus()}
+function drawViewer(){const sc=VW.c[DOCS[docK].scans]||[],n=sc.length;if(!n){closeViewer();return}VW.i=Math.max(0,Math.min(n-1,VW.i));
+  const src=FS.mem.get(sc[VW.i]);$('vcount').textContent=DOCS[docK].scanT+' · стр. '+(VW.i+1)+' из '+n;
+  $('vimg').innerHTML=src?`<img src="${src}" alt="Страница ${VW.i+1}">`:'<p class="empty">Файл не найден</p>';$('vimg').classList.remove('zoom');$('vimg').scrollTo(0,0);
+  $('vprev').disabled=VW.i===0;$('vnext').disabled=VW.i===n-1;$('vprev').style.visibility=$('vnext').style.visibility=n>1?'':'hidden'}
+function closeViewer(){$('viewer').classList.remove('open')}
+$('vclose').onclick=closeViewer;$('vprev').onclick=()=>{VW.i--;drawViewer()};$('vnext').onclick=()=>{VW.i++;drawViewer()};
+$('vimg').onclick=()=>$('vimg').classList.toggle('zoom');
+document.addEventListener('keydown',e=>{if(!$('viewer').classList.contains('open'))return;
+  if(e.key==='Escape')closeViewer();if(e.key==='ArrowLeft'&&VW.i>0){VW.i--;drawViewer()}if(e.key==='ArrowRight'){VW.i++;drawViewer()}});
 function detail(c){
   const tl=tiles(c),rows=tokens(c).filter(t=>t.startsWith('x:')||LISTK.includes(t)).map(t=>{
      if(t.startsWith('x:')){const x=c.extra.find(e=>e.id===t.slice(2));return `<div class="li"><span>${esc(x.l||'Без названия')}</span><b>${esc(x.v||ND)}</b></div>`}
      const f=STD.find(s=>s.k===t);return `<div class="li"><span>${f.l}</span><b${f.k==='sts'?' class="num"':''}>${esc(f.k==='color'?COLORS[c.color][0]:has(c[f.k])?c[f.k]:ND)}</b></div>`}).join('');
   // Кнопки картинки видны только в режиме редактирования (карандаш вверху справа)
-  const picBtns=detEdit?`<div class="hbtns">${c.img?`<button type="button" class="phb g" data-act="noimg" aria-label="Вернуть рисунок" title="Вернуть рисунок"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg></button>`:''}<button type="button" class="phb" data-photo="${esc(c.id)}" aria-label="Заменить картинку (PNG)" title="Заменить картинку (PNG)">${PH}</button></div>`:'';
+  const picBtns=detEdit?`<div class="hbtns">${c.img?`<button type="button" class="phb g" data-act="noimg" aria-label="Вернуть рисунок" title="Вернуть рисунок"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg></button>`:''}<button type="button" class="phb" data-photo="${esc(c.id)}" aria-label="Заменить картинку" title="Заменить картинку">${PH}</button></div>`:'';
   const cal=calDates(c).length?`<button class="btn g cal" data-act="cal">${CAL}Синхронизация с календарём</button>`:'';
   return `<div class="hero">${picBtns}${carSvg(c)}${on(c,'plate')?plateHtml(c.plate):''}</div>
   <div class="sec"><button class="btn g stbtn" data-act="stats">${CHART}Статистика расходов</button></div>
@@ -415,13 +530,14 @@ function detail(c){
   <div class="brow ctr"><button class="btn" data-act="buy">Добавить покупку</button></div>
   ${detEdit?'<div class="brow ctr"><button class="btn r" data-act="del">Удалить машину</button></div>':''}</div>`}
 function render(){
-  const c=S.find(x=>x.id===openId);if((view==='car'||view==='stats')&&!c)view='home';
-  if(view!=='car')detEdit=false;
-  $('ttl').textContent=view==='car'?nameOf(c):view==='stats'?'Статистика':'Мои машины';
-  $('back').hidden=view==='home';$('bkTop').hidden=view!=='home';$('editTop').hidden=view!=='car';
-  $('editTop').innerHTML=detEdit?OK:PEN;$('editTop').classList.toggle('on',detEdit);$('editTop').setAttribute('aria-pressed',detEdit);
-  $('editTop').setAttribute('aria-label',detEdit?'Готово':'Редактировать');$('editTop').title=detEdit?'Готово':'Редактировать';$('addTop').hidden=view!=='home';
-  $('view').innerHTML=view==='car'?detail(c):view==='stats'?stats(c):home();
+  const c=S.find(x=>x.id===openId);if(view!=='home'&&!c)view='home';
+  if(view!=='car')detEdit=false;if(view!=='doc')docEdit=false;
+  $('ttl').textContent=view==='car'?nameOf(c):view==='stats'?'Статистика':view==='doc'?DOCS[docK].t:'Мои машины';
+  const ed=view==='doc'?docEdit:detEdit;
+  $('back').hidden=view==='home';$('bkTop').hidden=view!=='home';$('editTop').hidden=view!=='car'&&view!=='doc';
+  $('editTop').innerHTML=ed?OK:PEN;$('editTop').classList.toggle('on',ed);$('editTop').setAttribute('aria-pressed',ed);
+  $('editTop').setAttribute('aria-label',ed?'Готово':'Редактировать');$('editTop').title=ed?'Готово':'Редактировать';
+  $('view').innerHTML=view==='car'?detail(c):view==='stats'?stats(c):view==='doc'?docView(c):home();
   if(view==='home'&&$('rail')){const r=$('rail');r.scrollLeft=cur*(r.clientWidth-40+12);
     info();r.addEventListener('scroll',()=>{const i=Math.round(r.scrollLeft/(r.clientWidth-40+12));if(i!==cur){cur=i;info()}},{passive:true})}
 }
@@ -450,9 +566,23 @@ const fld=(name,label,val,t,ph,del)=>`<div class="lrow"><label for="f_${name}">$
 const delBtn=(attr,label)=>`<button type="button" class="xb" ${attr} aria-label="Удалить пункт «${esc(label)}»" title="Удалить пункт"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 11h14v2H5z" fill="currentColor"/></svg></button>`;
 function collect(){$('form').querySelectorAll('input').forEach(i=>{const n=i.name;
   if(n.startsWith('xl_'))D.extra.find(x=>x.id===n.slice(3)).l=i.value;else if(n.startsWith('x_'))D.extra.find(x=>x.id===n.slice(2)).v=i.value;else D[n]=i.value});D.color=pickColor}
-function drawCarForm(){const ed=D.edit;pickColor=D.color;
-  $('form').innerHTML=`<div class="h"></div><div class="lrow"><h3>${D.nw?'Новая машина':'Изменить данные'}</h3>
-   <button type="button" class="btn g sm" id="editMode" aria-pressed="${ed}">${ed?'Готово':'<svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 17.2V20h2.8l8.3-8.3-2.8-2.8zm15.7-7.6a1 1 0 0 0 0-1.4l-1.9-1.9a1 1 0 0 0-1.4 0l-1.5 1.5 2.8 2.8z" fill="currentColor"/></svg>Редактировать'}</button></div>
+// Окно данных машины: сначала только просмотр; поля, категории, цвета и стрелки — после «Редактировать»
+function roVal(k){const v=D[k];
+  if(k==='cat')return esc(v||ND);
+  if(k==='color')return `<span class="sw" style="background:${COLORS[D.color][1]}"></span>${COLORS[D.color][0]}`;
+  if(k==='osago'||k==='inspect')return v?fmtD(v):ND;
+  if(k==='mileage')return km(numOrEmpty(String(v??'').trim()));
+  if(k==='plate')return esc(v||ND);
+  return esc(has(v)&&String(v).trim()!==''?v:ND)}
+function drawCarView(){const tk=tokens(D);
+  $('form').innerHTML=`<div class="h"></div><div class="lrow"><h3>Данные машины</h3>
+   <button type="button" class="btn g sm" id="editMode" aria-pressed="false">${PEN.replace('width="22" height="22"','width="18" height="18"')}Редактировать</button></div>
+   ${tk.length?`<div class="list cmp ro">${tk.map(t=>{if(t.startsWith('x:')){const x=D.extra.find(e=>e.id===t.slice(2));return `<div class="li"><span>${esc(x.l||'Без названия')}</span><b>${esc(x.v||ND)}</b></div>`}
+      const f=STD.find(s=>s.k===t);return `<div class="li"><span>${f.l}</span><b>${roVal(f.k)}</b></div>`}).join('')}</div>`
+     :'<p class="tip">Все пункты удалены. Нажмите «Редактировать», чтобы вернуть их или добавить свои.</p>'}
+   <div class="acts"><button type="button" class="btn g" id="cancel">Закрыть</button></div>`}
+function drawCarForm(){const ed=D.edit;pickColor=D.color;if(!ed)return drawCarView();
+  $('form').innerHTML=`<div class="h"></div><div class="lrow"><h3>${D.nw?'Новая машина':'Изменить данные'}</h3></div>
    ${ed?'<p class="tip">Меняйте порядок стрелками ↑↓, удаляйте любые пункты кнопкой «−» и добавляйте свои. Удалённые пункты пропадают и с экрана машины.</p>':''}`
    +(()=>{const tk=tokens(D);return tk.map((t,i)=>{
      const mv=ed?`<span class="mv"><button type="button" class="ab" data-mv="${i}" data-d="-1" ${i===0?'disabled':''} aria-label="Поднять выше"><svg width="18" height="18" viewBox="0 0 24 24"><path d="m12 8-6 6 1.4 1.4 4.6-4.6 4.6 4.6L18 14z" fill="currentColor"/></svg></button><button type="button" class="ab" data-mv="${i}" data-d="1" ${i===tk.length-1?'disabled':''} aria-label="Опустить ниже"><svg width="18" height="18" viewBox="0 0 24 24"><path d="m12 16 6-6-1.4-1.4-4.6 4.6-4.6-4.6L6 10z" fill="currentColor"/></svg></button></span>`:'';
@@ -466,12 +596,11 @@ function drawCarForm(){const ed=D.edit;pickColor=D.color;
      :fld(f.k,f.l,D[f.k],f.t,f.p,del)}).join('')})()
    +(ed?`<button type="button" class="btn g add" id="xadd">+ Добавить пункт</button>
      ${D.hidden.length?`<div class="lbl2">Удалённые пункты — нажмите, чтобы вернуть</div><div class="chips">${STD.filter(f=>D.hidden.includes(f.k)).map(f=>`<button type="button" class="chip" data-unhide="${f.k}">+ ${f.l}</button>`).join('')}</div>`:''}`:'')
-   +(tokens(D).length||ed?'':'<p class="tip">Все пункты удалены. Нажмите «Редактировать», чтобы вернуть их или добавить свои.</p>')
-   +`<div class="acts"><button type="button" class="btn g" id="cancel">Отмена</button><button class="btn">Сохранить</button></div>`}
+   +`<div class="acts"><button type="button" class="btn g" id="${D.nw?'cancel':'edCancel'}">Отмена</button><button class="btn">Сохранить</button></div>`}
 function carForm(c){const nw=!c;c=c||{cat:'',osago:'',inspect:'',make:'',model:'',plate:'',year:'',color:0,vin:'',sts:'',mileage:'',fuel:''};
-  RS=null;BFS=null;D={nw,edit:false,cat:c.cat||'',osago:c.osago||'',inspect:c.inspect||'',make:c.make,model:c.model,plate:c.plate?plateTxt(c.plate):'',mileage:c.mileage,year:c.year,color:c.color,fuel:c.fuel,vin:c.vin,sts:c.sts,
+  RS=null;BFS=null;D={nw,src:c,edit:nw,cat:c.cat||'',osago:c.osago||'',inspect:c.inspect||'',make:c.make,model:c.model,plate:c.plate?plateTxt(c.plate):'',mileage:c.mileage,year:c.year,color:c.color,fuel:c.fuel,vin:c.vin,sts:c.sts,
      hidden:[...(c.hidden||[])],order:[...(c.order||[])],extra:(c.extra||[]).map(x=>({...x}))};
-  drawCarForm();$('scrim').classList.add('open');setTimeout(()=>{const i=$('form').querySelector('input');if(i)i.focus()},60);
+  drawCarForm();$('scrim').classList.add('open');$('form').scrollTop=0;setTimeout(()=>{const i=$('form').querySelector('input');if(i)i.focus()},60);
   onSave=()=>{collect();
    // Все поля необязательные: пустое поле потом показывается как «Данных нет»
    const np=normPlate(D.plate.trim()),p=plateOk(np)?np:D.plate.trim().toUpperCase();
@@ -480,9 +609,11 @@ function carForm(c){const nw=!c;c=c||{cat:'',osago:'',inspect:'',make:'',model:'
      extra:D.extra.map(x=>({id:x.id,l:x.l.trim(),v:x.v.trim()})).filter(x=>x.l||x.v)};
    if(nw){S.push({id:newId('c'),osago:'',inspect:'',service:[],buys:[],...d});cur=S.length-1;view='home'}else Object.assign(c,d);
    save();snack(nw?'Машина добавлена':'Данные сохранены')}}
-$('form').addEventListener('click',e=>{if(!D||!$('editMode'))return;const t=e.target.closest('button');if(!t)return;
+$('form').addEventListener('click',e=>{if(!D)return;const t=e.target.closest('button');if(!t)return;
+  // «Отмена» в режиме редактирования: изменения не сохраняются, окно возвращается к просмотру
+  if(t.id==='edCancel'){const c=D.src,ons=onSave;carForm(c);onSave=ons;return}
   if(t.dataset.cat){D.cat=D.cat===t.dataset.cat?'':t.dataset.cat;$('form').querySelectorAll('[data-cat]').forEach(b=>{const s=b.dataset.cat===D.cat;b.classList.toggle('sel',s);b.setAttribute('aria-checked',s)});return}
-  const act=t.id==='editMode'?()=>{D.edit=!D.edit}:t.id==='xadd'?()=>{D.extra.push({id:'x'+Date.now().toString(36),l:'',v:''})}
+  const act=t.id==='editMode'?()=>{D.edit=true}:t.id==='xadd'?()=>{D.extra.push({id:'x'+Date.now().toString(36),l:'',v:''})}
    :t.dataset.hide?()=>{D.order=tokens(D);D.hidden.push(t.dataset.hide)}
    :t.dataset.unhide?()=>{const tk=tokens(D);D.hidden=D.hidden.filter(k=>k!==t.dataset.unhide);D.order=[...tk,t.dataset.unhide]}
    :t.dataset.xdel?()=>{D.extra=D.extra.filter(x=>x.id!==t.dataset.xdel)}
@@ -499,6 +630,10 @@ $('view').addEventListener('click',e=>{
   ({km:()=>sheet('Пробег',[{k:'m',l:'Текущий пробег, км',v:c.mileage,t:'number',p:'0'}],v=>{const m=numOrEmpty(v.m);
       if(has(m)&&has(c.mileage)&&m<c.mileage)return{m:'Пробег не может быть меньше прежнего ('+km(c.mileage)+')'};c.mileage=m;save();snack('Пробег обновлён')}),
     docs:()=>{carForm(c);setTimeout(()=>{const i=$('f_'+(a.dataset.f||'osago'));if(i)i.focus()},80)},
+    doc:()=>{openId=c.id;docK=a.dataset.f;docEdit=false;view='doc';render();$('view').scrollTop=0},
+    scanadd:()=>{$('scanFile').value='';$('scanFile').click()},
+    scanview:()=>openViewer(c,+a.dataset.i),
+    scandel:()=>{const K=DOCS[docK],b=snap();c[K.scans]=(c[K.scans]||[]).filter((_,i)=>i!==+a.dataset.i);save();const y=$('view').scrollTop;render();$('view').scrollTop=y;snack('Скан удалён',b)},
     svc:()=>recSheet(c,'service'),
     buy:()=>recSheet(c,'buys'),
     bf:()=>bfSheet(a.dataset.kind),
@@ -514,14 +649,24 @@ $('view').addEventListener('click',e=>{
 let photoFor=null;
 $('view').addEventListener('keydown',e=>{const o=e.target.closest('.cc[data-open]');if(o&&e.target===o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();o.click()}});
 $('file').onchange=()=>{const f=$('file').files[0],c=S.find(x=>x.id===photoFor);if(!f||!c)return;
-  if(f.type!=='image/png'&&!/\.png$/i.test(f.name)){snack('Нужен файл в формате PNG');return}
+  if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name)){snack('Нужна картинка: JPG, PNG, WebP, GIF или BMP');return}
+  // PNG, WebP и GIF могут быть с прозрачным фоном — их сохраняем как PNG, остальное (фото) как JPEG: так меньше места
+  const keepAlpha=/png|webp|gif/i.test(f.type)||/\.(png|webp|gif)$/i.test(f.name);
   const url=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{const k=Math.min(1,900/im.naturalWidth),cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);
     cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
-    const b=snap();c.img=cv.toDataURL('image/png');const ok=save();render();
+    const b=snap();c.img=keepAlpha?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',0.85);const ok=save();render();
     snack(ok?'Картинка заменена':'Картинка заменена, но не сохранится после перезагрузки: файл слишком большой',b)};
   im.onerror=()=>{URL.revokeObjectURL(url);snack('Не удалось открыть картинку')};im.src=url};
-$('editTop').onclick=()=>{detEdit=!detEdit;const y=$('view').scrollTop;render();$('view').scrollTop=detEdit?0:y};
+// Перерисовка без прыжка: запоминаем, какой блок был вверху экрана, и после перерисовки ставим его на то же место
+const ANC='h4,.li,.tile,.hero,.stbtn,.dsum,.scanw,.chart';
+const ancKey=el=>el.className+'|'+(el.querySelector('span,small')||el).textContent.trim().slice(0,40);
+function renderKeep(){const v=$('view'),vt=v.getBoundingClientRect().top;let k=null,off=0;
+  for(const el of v.querySelectorAll(ANC)){const r=el.getBoundingClientRect();if(r.bottom>vt+1){k=ancKey(el);off=r.top-vt;break}}
+  const y=v.scrollTop;render();if(!k){v.scrollTop=y;return}
+  const el=[...v.querySelectorAll(ANC)].find(x=>ancKey(x)===k);
+  if(el)v.scrollTop+=el.getBoundingClientRect().top-v.getBoundingClientRect().top-off;else v.scrollTop=y}
+$('editTop').onclick=()=>{if(view==='doc')docEdit=!docEdit;else detEdit=!detEdit;renderKeep()};
 // ---------- Календарь: кнопка открывает календарь телефона с готовым событием ----------
 const inApp=()=>!!(NAT()&&NAT().addToCalendar);
 const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
@@ -561,7 +706,8 @@ function bkSheet(extra){onSave=null;D=null;RS=null;BFS=null;const n=S.length;
    <div class="acts"><button type="button" class="btn g" id="cancel">Закрыть</button></div>`;
   $('scrim').classList.add('open')}
 function bkSave(){stamp();const name='MyCars-копия-'+today()+'.json';
-  const json=JSON.stringify({app:BK_APP,version:2,created:today(),saved:Date.now(),cars:S,deleted:DEL},null,1);
+  const files={};for(const id of FS.refs(S))if(FS.mem.has(id))files[id]=FS.mem.get(id);
+  const json=JSON.stringify({app:BK_APP,version:2,created:today(),saved:Date.now(),cars:S,deleted:DEL,files});
   const n=NAT();if(n&&n.saveBackup){const r=n.saveBackup(json,name);if(r&&r.then)r.then(x=>window.onBackupSaved(x));return}
   if(inFrame){snack('В прототипе файл не сохранить — в приложении откроется выбор папки');return}
   dl(new Blob([json],{type:'application/json'}),name);close();snack('Копия сохранена в «Загрузки»')}
@@ -588,11 +734,12 @@ function mergeIn(cars,del){const r={add:0,upd:0,rec:0,rm:0};
   for(const d of allDel){const c=S.find(x=>x.id===d.id);if(c&&!(c.upd>d.at)){S=S.filter(x=>x!==c);r.rm++}}
   DEL=allDel;return r}
 let pendingRestore=null;
+const putFiles=f=>{for(const [id,d] of Object.entries(f||{}))if(typeof d==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(d)&&!FS.mem.has(id))FS.put(id,d)};
 $('bkFile').onchange=()=>{const f=$('bkFile').files[0];if(!f)return;const rd=new FileReader();
   rd.onload=()=>{let o=null;try{o=JSON.parse(rd.result)}catch(e){}
     if(!o||o.app!==BK_APP||!Array.isArray(o.cars)||!o.cars.every(c=>c&&typeof c==='object'&&c.id)){snack('Это не файл копии «Мои машины»');return}
     o.cars.forEach(c=>{fixDates(c);c.color=COLORS[c.color]?c.color:0;prep(c,true)});
-    pendingRestore={cars:o.cars,deleted:Array.isArray(o.deleted)?o.deleted:[]};
+    pendingRestore={cars:o.cars,deleted:Array.isArray(o.deleted)?o.deleted:[],files:o.files&&typeof o.files==='object'?o.files:{}};
     bkSheet(`<div class="bkwarn">В копии ${o.created?'от '+esc(fmtD(o.created))+' ':''}машин: <b>${o.cars.length}</b>, здесь сейчас: <b>${S.length}</b>.
       <div class="mopt"><button type="button" class="btn" id="bkMerge">Объединить</button><span>Добавятся новые машины, записи и покупки. Если один и тот же пункт меняли на обоих устройствах, останется более позднее изменение, а пробег — больший.</span></div>
       <div class="mopt"><button type="button" class="btn g" id="bkReplace">Заменить полностью</button><span>Всё, что здесь сейчас, заменится данными из файла.</span></div></div>`)};
@@ -601,20 +748,25 @@ $('bkTop').onclick=()=>bkSheet();
 $('form').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.id==='bkSave')bkSave();
   if(t.id==='bkLoad'){$('bkFile').value='';$('bkFile').click()}
-  if(t.id==='bkMerge'&&pendingRestore){const b=snap(),p=pendingRestore;pendingRestore=null;stamp();const r=mergeIn(p.cars,p.deleted);cur=0;view='home';
+  if(t.id==='bkMerge'&&pendingRestore){const b=snap(),p=pendingRestore;pendingRestore=null;stamp();putFiles(p.files);const r=mergeIn(p.cars,p.deleted);cur=0;view='home';
     const ok=save();close();render();
     const parts=[r.add&&'новых машин: '+r.add,r.upd&&'обновлено машин: '+r.upd,r.rec&&'новых записей: '+r.rec,r.rm&&'удалено: '+r.rm].filter(Boolean);
     snack((ok?'':'Не всё поместилось в память. ')+(parts.length?'Объединено — '+parts.join(', '):'Данные уже совпадают'),b)}
-  if(t.id==='bkReplace'&&pendingRestore){const b=snap();S=pendingRestore.cars;DEL=pendingRestore.deleted;pendingRestore=null;cur=0;view='home';
+  if(t.id==='bkReplace'&&pendingRestore){const b=snap();putFiles(pendingRestore.files);S=pendingRestore.cars;DEL=pendingRestore.deleted;pendingRestore=null;cur=0;view='home';
     const ok=save();close();render();snack(ok?'Данные заменены данными из копии':'Заменено, но не всё поместилось в память',b)}});
 $('undo').onclick=()=>{if(last){const o=JSON.parse(last);if(Array.isArray(o)){S=o}else{S=o.S;DEL=o.DEL||[]}last=null;save();render()}$('snack').classList.remove('open')};
-$('back').onclick=()=>{if(view==='stats'){view='car';render();$('view').scrollTop=0;return}view='home';cur=Math.max(0,S.findIndex(x=>x.id===openId));render()};
-$('addTop').onclick=()=>carForm();
+$('back').onclick=()=>{if(view==='stats'||view==='doc'){view='car';render();$('view').scrollTop=0;return}view='home';cur=Math.max(0,S.findIndex(x=>x.id===openId));render()};
+
 document.addEventListener('keydown',e=>{if(view!=='home'||$('scrim').classList.contains('open'))return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){cur=Math.max(0,Math.min(S.length,cur+(e.key==='ArrowRight'?1:-1)));render()}});
 
-// Системная кнопка «Назад»: закрыть окно, выйти из редактирования, вернуться в основное меню, иначе выйти
-window.appBack=()=>{if($('scrim').classList.contains('open')){close();return true}if(view==='car'&&detEdit){detEdit=false;render();return true}if(view!=='home'){$('back').onclick();return true}return false};
+window.uiBack=()=>{if($('viewer').classList.contains('open')){closeViewer();return true}
+  if($('scrim').classList.contains('open')){close();return true}
+  if(view==='doc'&&docEdit){docEdit=false;render();return true}if(view==='car'&&detEdit){detEdit=false;render();return true}
+  if(view!=='home'){$('back').onclick();return true}return false};
+FS.init().then(()=>{FS.cleanup();render()});
+// Системная кнопка «Назад»: просмотр скана → окно → режим редактирования → предыдущий экран → выход
+window.appBack=()=>window.uiBack();
 render();
 }
 </script>
